@@ -1,0 +1,36 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+logs/
+data/real/
+data/protected/
+*.sqlite
+*.db
+.pytest_cache/
+data/fake/protected/
+data/fake/agent_zone/
+*.duckdb
+data/agent_zone/
+data/gold_export/
+*.egg-info/
+
+# --- before publishing on GitHub ---
+# no data at all (the fake data is remade by scripts/generate_fake_data.py)
+/data/
+.env.*
+!.env.example
+*.pem
+*.key
+hmac_key*
+# reports and documents that may hold real school names
+*.pbix
+*.pbit
+*.pdf
+*.docx
+*.xlsx
+*.zip
+# files of other tools
+.github/modernize/
+.claude/
+/share/

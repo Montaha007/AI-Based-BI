@@ -1,0 +1,21 @@
+// DAX written by the model. Do NOT paste: DAX cannot be run here, review it against measures_to_paste.dax
+
+// Nb Candidats
+// Number of distinct candidates.
+Nb Candidats =
+SUMX(Fact_Performance, IF(MAX(Fact_Performance[Score_Total_equipe]) = Fact_Performance[Score_Total_equipe], 1, 0))
+
+// Nb Equipes
+// Number of distinct teams.
+Nb Equipes =
+SUMX(DISTINCT Fact_Performance[id_equipe], 1)
+
+// Taux Reussite Task
+// Sum of the task scores divided by the sum of the maximum points of the tasks attempted (between 0 and 1).
+Taux Reussite Task =
+DIVIDE(SUM(Fact_Performance[Score_task]), SUM(Dim_Task[Points_max]))
+
+// Nb Etablissements
+// Number of distinct schools in the connectivity survey.
+Nb Etablissements =
+SUMX(DISTINCT Fact_Connectivite[Connexion], 1)

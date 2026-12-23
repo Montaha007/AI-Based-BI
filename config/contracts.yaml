@@ -1,0 +1,282 @@
+# What every layer must contain. The agents PROPOSE the SQL; code compares their result with the
+# reference SELECT below (written by hand from the BI 2026 model). A proposal that does not give the same
+# result is sent back to the agent with the error; after models.max_attempts tries the reference is used
+# and the log says status = "fallback", so you always know what the model did and what it did not.
+# Table names here are layer.table; on Databricks the default catalog (workspace) is added by the connection.
+
+silver:
+  performance:
+    grain: candidate x task
+    hint: >-
+      SELECT DISTINCT. Remove damaged ids with upper(id_candidat) NOT LIKE '%E+%'. Keep rows where score_task IS NULL OR score_task BETWEEN 0 AND 40. The file has no year: write 2018 AS annee. Use lower(trim(region)) AS region, lower(trim(pays)) AS pays, trim(task) AS task.
+    columns: [id_candidat, id_equipe, nombre_equipe, score_total, task, score_task, region, pays, school_pseudo, type_etablissement, annee]
+    reference_select: |
+      SELECT DISTINCT id_candidat, id_equipe, CAST(nombre_equipe AS INT) AS nombre_equipe, score_total, trim(task) AS task,
+             score_task, lower(trim(region)) AS region, lower(trim(pays)) AS pays, school_pseudo, type_etablissement,
+             2018 AS annee
+      FROM bronze.performance
+      WHERE upper(id_candidat) NOT LIKE '%E+%' AND (score_task IS NULL OR score_task BETWEEN 0 AND 40)
+    mandatory_rules:      # always counted by code, whatever the model proposes
+      - {name: candidate id damaged by Excel, predicate: "upper(id_candidat) LIKE '%E+%'", action: drop}
+      - {name: team id damaged by Excel (row kept), predicate: "upper(id_equipe) LIKE '%E+%'", action: flag}
+      - {name: task score out of range, predicate: "score_task < 0 OR score_task > 40", action: drop}
+      - {name: missing team total, predicate: "score_total IS NULL", action: flag}
+      - {name: row without task, predicate: "task IS NULL", action: flag}
+  competence:
+    grain: candidate
+    hint: >-
+      SELECT DISTINCT. Remove damaged ids with upper(id_candidat) NOT LIKE '%E+%'. Keep the ct columns as they are.
+    columns: [id_candidat, ct_1, ct_2, ct_3, ct_4, ct_5, ct_6, ct_7, ct_8, ct_9]
+    reference_select: |
+      SELECT DISTINCT id_candidat, ct_1, ct_2, ct_3, ct_4, ct_5, ct_6, ct_7, ct_8, ct_9
+      FROM bronze.competence WHERE upper(id_candidat) NOT LIKE '%E+%'
+    mandatory_rules:
+      - {name: id damaged by Excel, predicate: "upper(id_candidat) LIKE '%E+%'", action: drop}
+  couverture:
+    grain: school x year
+    hint: >-
+      SELECT DISTINCT, no WHERE (keep every row, also with missing values). Use lower(trim(col)) AS col for region, pays,
+      gouvernorat and qualification, trim(col) AS col for connexion and couverture, CAST(annee AS INT) AS annee.
+    columns: [school_pseudo, type_etablissement, region, pays, annee, gouvernorat, connexion, couverture, qualification]
+    reference_select: |
+      SELECT DISTINCT school_pseudo, type_etablissement, lower(trim(region)) AS region, lower(trim(pays)) AS pays,
+             CAST(annee AS INT) AS annee, lower(trim(gouvernorat)) AS gouvernorat, trim(connexion) AS connexion,
+             trim(couverture) AS couverture, lower(trim(qualification)) AS qualification
+      FROM bronze.couverture
+    mandatory_rules:
+      - {name: missing coverage, predicate: "couverture IS NULL", action: keep_null_for_imputation}
+      - {name: missing qualification, predicate: "qualification IS NULL", action: keep_null_for_imputation}
+      - {name: missing connexion, predicate: "connexion IS NULL", action: flag}
+
+gold:
+  dim_etablissement:
+    kind: dimension
+    grain: one row per school
+    key: [school_pseudo]
+    from: [performance, couverture]
+    columns: [school_pseudo, region, gouvernorat, pays, type_etablissement, annee_connectivite_reference, etat_historique, est_impute]
+    hint: >-
+      One row per school found in silver.performance OR silver.couverture (UNION ALL of both, then GROUP BY
+      school_pseudo; when a school is in both, region, pays and type_etablissement come from performance). LEFT JOIN the latest
+      year of silver.couverture for that school (ROW_NUMBER() OVER (PARTITION BY school_pseudo ORDER BY annee DESC) = 1).
+      gouvernorat comes from couverture. annee_connectivite_reference = that year. etat_historique = 'non apparie' when
+      the school is not in couverture, 'information insuffisante' when information_insuffisante = 1, otherwise
+      etat_connectivite. est_impute = COALESCE(couverture est_impute, FALSE).
+    reference_select: |
+      SELECT p.school_pseudo, p.region, c.gouvernorat, p.pays, p.type_etablissement,
+             c.annee AS annee_connectivite_reference,
+             CASE WHEN c.school_pseudo IS NULL THEN 'non apparie'
+                  WHEN c.information_insuffisante = 1 THEN 'information insuffisante'
+                  ELSE c.etat_connectivite END AS etat_historique,
+             COALESCE(c.est_impute, FALSE) AS est_impute
+      FROM (SELECT school_pseudo,
+                   COALESCE(MAX(CASE WHEN src = 1 THEN region END), MAX(region)) AS region,
+                   COALESCE(MAX(CASE WHEN src = 1 THEN pays END), MAX(pays)) AS pays,
+                   COALESCE(MAX(CASE WHEN src = 1 THEN type_etablissement END), MAX(type_etablissement)) AS type_etablissement
+            FROM (SELECT school_pseudo, region, pays, type_etablissement, 1 AS src FROM silver.performance
+                  UNION ALL
+                  SELECT school_pseudo, region, pays, type_etablissement, 2 AS src FROM silver.couverture) u
+            GROUP BY school_pseudo) p
+      LEFT JOIN (SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY school_pseudo
+                                ORDER BY annee DESC, information_insuffisante, est_impute, couverture) AS rn
+                                FROM silver.couverture) q WHERE rn = 1) c
+        ON c.school_pseudo = p.school_pseudo
+  dim_equipe:
+    kind: dimension
+    grain: one row per team
+    key: [id_equipe]
+    from: [performance]
+    columns: [id_equipe, nombre_equipe]
+    hint: GROUP BY id_equipe, MAX(nombre_equipe).
+    reference_select: SELECT id_equipe, MAX(nombre_equipe) AS nombre_equipe FROM silver.performance GROUP BY id_equipe
+  dim_candidat:
+    kind: dimension
+    grain: one row per candidate
+    key: [id_candidat]
+    from: [performance]
+    columns: [id_candidat]
+    hint: DISTINCT candidates.
+    reference_select: SELECT DISTINCT id_candidat FROM silver.performance
+  dim_task:
+    kind: dimension
+    grain: one row per task
+    key: [task]
+    from: [performance]
+    columns: [task, points_max]
+    hint: >-
+      Rows where task IS NOT NULL, GROUP BY task. The source has no points column: tasks are worth 30, 35 or 40, so
+      points_max = CASE WHEN MAX(score_task) > 35 THEN 40 WHEN MAX(score_task) > 30 THEN 35 ELSE 30 END.
+    reference_select: |
+      SELECT task, CASE WHEN MAX(score_task) > 35 THEN 40 WHEN MAX(score_task) > 30 THEN 35 ELSE 30 END AS points_max
+      FROM silver.performance WHERE task IS NOT NULL GROUP BY task
+  dim_temps:
+    kind: dimension
+    grain: one row per year
+    key: [annee]
+    from: [performance, couverture]
+    columns: [annee]
+    hint: Distinct annee found in silver.performance UNION distinct annee found in silver.couverture.
+    reference_select: SELECT annee FROM silver.performance UNION SELECT annee FROM silver.couverture
+  dim_competence:
+    kind: dimension
+    grain: one row per CT competency
+    key: [competence_id]
+    from: [ref_competence]
+    columns: [competence_id, ct, sr_sub, sr_category]
+    hint: Copy the four columns of silver.ref_competence.
+    reference_select: SELECT competence_id, ct, sr_sub, sr_category FROM silver.ref_competence
+  fact_participation:
+    kind: fact
+    grain: candidate x year
+    key: [id_candidat, annee]
+    from: [performance]
+    columns: [id_candidat, id_equipe, school_pseudo, annee]
+    hint: GROUP BY id_candidat, annee with MAX(id_equipe) and MAX(school_pseudo). Keep rows without task.
+    reference_select: |
+      SELECT id_candidat, MAX(id_equipe) AS id_equipe, MAX(school_pseudo) AS school_pseudo, annee
+      FROM silver.performance GROUP BY id_candidat, annee
+  fact_performance_equipe:
+    kind: fact
+    grain: team x year
+    key: [id_equipe, annee]
+    from: [performance]
+    columns: [id_equipe, annee, school_pseudo, score_total]
+    hint: GROUP BY id_equipe, annee. The team total is repeated on every row, so MAX(score_total), never SUM. MAX(school_pseudo).
+    reference_select: |
+      SELECT id_equipe, annee, MAX(school_pseudo) AS school_pseudo, MAX(score_total) AS score_total
+      FROM silver.performance GROUP BY id_equipe, annee
+  fact_performance_task:
+    kind: fact
+    grain: team x task x year
+    key: [id_equipe, task, annee]
+    from: [performance]
+    columns: [id_equipe, task, annee, school_pseudo, score_task]
+    hint: Rows where task IS NOT NULL. GROUP BY id_equipe, task, annee with MAX(school_pseudo) and MAX(score_task).
+    reference_select: |
+      SELECT id_equipe, task, annee, MAX(school_pseudo) AS school_pseudo, MAX(score_task) AS score_task
+      FROM silver.performance WHERE task IS NOT NULL GROUP BY id_equipe, task, annee
+  fact_competence:
+    kind: fact
+    grain: candidate x competency x year
+    key: [id_candidat, competence_id, annee]
+    from: [competence, ref_competence, performance]
+    columns: [id_candidat, competence_id, annee, id_equipe, school_pseudo, score]
+    hint: >-
+      Unpivot ct_1..ct_9: silver.competence c CROSS JOIN silver.ref_competence r, score = CASE r.competence_id
+      WHEN 1 THEN c.ct_1 ... WHEN 9 THEN c.ct_9 END. JOIN on id_candidat a subquery of silver.performance grouped by
+      id_candidat, annee (MAX(id_equipe), MAX(school_pseudo)).
+    reference_select: |
+      SELECT c.id_candidat, r.competence_id, p.annee, p.id_equipe, p.school_pseudo,
+             CASE r.competence_id WHEN 1 THEN c.ct_1 WHEN 2 THEN c.ct_2 WHEN 3 THEN c.ct_3 WHEN 4 THEN c.ct_4
+                  WHEN 5 THEN c.ct_5 WHEN 6 THEN c.ct_6 WHEN 7 THEN c.ct_7 WHEN 8 THEN c.ct_8 WHEN 9 THEN c.ct_9 END AS score
+      FROM silver.competence c CROSS JOIN silver.ref_competence r
+      JOIN (SELECT id_candidat, annee, MAX(id_equipe) AS id_equipe, MAX(school_pseudo) AS school_pseudo
+            FROM silver.performance GROUP BY id_candidat, annee) p ON p.id_candidat = c.id_candidat
+  fact_connectivite:
+    kind: fact
+    grain: school x year
+    key: [school_pseudo, annee]
+    from: [couverture]
+    columns: [school_pseudo, annee, gouvernorat, connexion, couverture, qualification, etat_connectivite, information_insuffisante, est_impute, methode_imputation]
+    hint: >-
+      One row per school and year. Two spellings of one school can give two rows for a year, so keep ROW_NUMBER() OVER
+      (PARTITION BY school_pseudo, annee ORDER BY information_insuffisante, est_impute, couverture) = 1 in a subquery.
+      The source has two spellings of one value: write replace(qualification, 'rurale', 'rural') AS qualification.
+    reference_select: |
+      SELECT school_pseudo, annee, gouvernorat, connexion, couverture,
+             replace(qualification, 'rurale', 'rural') AS qualification, etat_connectivite,
+             information_insuffisante, est_impute, methode_imputation
+      FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY school_pseudo, annee
+                                         ORDER BY information_insuffisante, est_impute, couverture) AS rn
+            FROM silver.couverture) q WHERE rn = 1
+
+# Core KPIs. The agent writes the check SQL and the DAX; code compares the SQL value with reference_sql.
+# DAX names are those of the BI 2026 Power BI model.
+powerbi_model:
+  Fact_Performance: [id_candidat, id_equipe, Cle_etab, Task, Score_task, Score_Total_equipe]
+  Fact_Competence: [id_candidat, Cle_etab, Score_competence]
+  Fact_Connectivite: [Cle_etab, Annee, Connexion, Couverture, Etat_connectivite, Est_impute, Methode_imputation]
+  Dim_Etablissement: [Cle_etab, Libelle, Type_etablissement]
+  Dim_Task: [Task, Points_max]
+kpis:
+  - name: Nb Candidats
+    profile: national
+    definition: Number of distinct candidates.
+    grain: any
+    tables: [fact_participation]
+    reference_sql: SELECT COUNT(DISTINCT id_candidat) FROM gold.fact_participation
+    reference_dax: DISTINCTCOUNT ( Fact_Performance[id_candidat] )
+  - name: Nb Equipes
+    profile: national
+    definition: Number of distinct teams.
+    grain: any
+    tables: [fact_performance_equipe]
+    reference_sql: SELECT COUNT(DISTINCT id_equipe) FROM gold.fact_performance_equipe
+    reference_dax: DISTINCTCOUNT ( Fact_Performance[id_equipe] )
+  - name: Score Moyen Equipe
+    profile: national, director
+    definition: THE average score. Average of the team totals, one value per team (missing totals ignored).
+    grain: team
+    tables: [fact_performance_equipe]
+    reference_sql: SELECT AVG(score_total) FROM gold.fact_performance_equipe
+    reference_dax: AVERAGEX ( VALUES ( Fact_Performance[id_equipe] ), CALCULATE ( MAX ( Fact_Performance[Score_Total_equipe] ) ) )
+  - name: Nb Etab a Accompagner
+    profile: national
+    definition: Number of schools whose average team total is below 85% of the average team total over all teams.
+    grain: school
+    tables: [fact_performance_equipe]
+    reference_sql: |
+      SELECT COUNT(*) FROM (SELECT school_pseudo, AVG(score_total) AS v FROM gold.fact_performance_equipe GROUP BY school_pseudo) s
+      WHERE s.v < 0.85 * (SELECT AVG(score_total) FROM gold.fact_performance_equipe)
+    reference_dax: |
+      VAR nat = CALCULATE ( [Score Moyen Equipe], ALL ( Dim_Etablissement ) )
+      RETURN COUNTROWS ( FILTER ( VALUES ( Dim_Etablissement[Cle_etab] ), NOT ISBLANK ( [Score Moyen Equipe] ) && [Score Moyen Equipe] < 0.85 * nat ) )
+  - name: Score Moyen Competence
+    profile: expert
+    definition: Average competency score over all candidates and competencies.
+    grain: candidate x competency
+    tables: [fact_competence]
+    reference_sql: SELECT AVG(score) FROM gold.fact_competence
+    reference_dax: AVERAGE ( Fact_Competence[Score_competence] )
+  - name: Taux Reussite Task
+    profile: expert
+    definition: Sum of the task scores divided by the sum of the maximum points of the tasks attempted (between 0 and 1).
+    grain: team x task
+    tables: [fact_performance_task, dim_task]
+    reference_sql: SELECT SUM(f.score_task) / SUM(t.points_max) FROM gold.fact_performance_task f JOIN gold.dim_task t ON t.task = f.task
+    # Fact_Performance repeats a team score for each member: go back to one row per team and task first
+    reference_dax: |
+      VAR t = ADDCOLUMNS ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task], Dim_Task[Points_max] ), "@s", CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
+      VAR done = FILTER ( t, NOT ISBLANK ( [@s] ) )
+      RETURN DIVIDE ( SUMX ( done, [@s] ), SUMX ( done, Dim_Task[Points_max] ) )
+  - name: Taux Score Zero
+    profile: expert
+    definition: Share of task scores equal to 0 (between 0 and 1).
+    grain: team x task
+    tables: [fact_performance_task]
+    reference_sql: SELECT AVG(CASE WHEN score_task = 0 THEN 1.0 ELSE 0.0 END) FROM gold.fact_performance_task
+    reference_dax: |
+      VAR t = ADDCOLUMNS ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task] ), "@s", CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
+      VAR done = FILTER ( t, NOT ISBLANK ( [@s] ) )
+      RETURN DIVIDE ( COUNTROWS ( FILTER ( done, [@s] = 0 ) ), COUNTROWS ( done ) )
+  - name: Nb Etablissements
+    profile: transformation
+    definition: Number of distinct schools in the connectivity survey.
+    grain: school
+    tables: [fact_connectivite]
+    reference_sql: SELECT COUNT(DISTINCT school_pseudo) FROM gold.fact_connectivite
+    reference_dax: DISTINCTCOUNT ( Fact_Connectivite[Cle_etab] )
+  - name: Lignes Bonne Connectivite
+    profile: transformation
+    definition: Share of the rows of the connectivity fact whose etat_connectivite is 'bonne' (between 0 and 1).
+    grain: school x year
+    tables: [fact_connectivite]
+    reference_sql: SELECT AVG(CASE WHEN etat_connectivite = 'bonne' THEN 1.0 ELSE 0.0 END) FROM gold.fact_connectivite
+    reference_dax: DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Etat_connectivite] = "Bonne" ), COUNTROWS ( Fact_Connectivite ) )
+  - name: Part Imputee
+    profile: transformation
+    definition: Share of the rows of the connectivity fact where est_impute is TRUE (between 0 and 1).
+    grain: school x year
+    tables: [fact_connectivite]
+    reference_sql: SELECT AVG(CASE WHEN est_impute THEN 1.0 ELSE 0.0 END) FROM gold.fact_connectivite
+    reference_dax: DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Est_impute] = TRUE () ), COUNTROWS ( Fact_Connectivite ) )

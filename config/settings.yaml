@@ -1,0 +1,52 @@
+# Central settings. Agents read their permissions from here (ET2: least privilege).
+schemas:
+  protected: protected   # real names, mapping, raw files. No agent may read or write here.
+  bronze: bronze
+  silver: silver
+  gold: gold
+  ops: ops               # agent_log, run state
+
+models:
+  # Sizes chosen for a laptop with 8 GB of RAM. With 16 GB or more use the bigger ones:
+  # qwen2.5-coder:7b / qwen2.5-coder:7b / llama3.1:8b
+  coder: qwen2.5-coder:3b     # writes SQL and DAX, maps columns
+  reasoner: qwen2.5-coder:3b  # plans, explains, answers questions (same model: no reload between steps)
+  judge: llama3.2:3b          # evaluator: a DIFFERENT model from the analyst (ET6)
+  temperature: 0
+  num_ctx_judge: 2048         # the judge only reads one question and a few rows
+  num_ctx: 6144               # context window; Ollama cuts longer prompts silently
+  num_predict: 1500           # longest answer
+  num_gpu: 0                  # processor only: the graphics card crashes with an old NVIDIA driver (0xc0000005).
+                              # After updating the driver, delete this line: answers should come faster
+  max_attempts: 3             # tries per question before the human-written reference is used
+
+# What each agent may read and write. Enforced in code by aibi.guards.
+permissions:
+  ingestion:     {read: [bronze], write: [bronze]}
+  quality:       {read: [bronze, silver], write: [silver]}
+  imputation:    {read: [silver], write: [silver]}
+  gold_modeling: {read: [silver, gold], write: [gold]}
+  kpi_dax:       {read: [gold], write: []}
+  analyst:       {read: [gold], write: []}
+  evaluator:     {read: [gold], write: []}
+  orchestrator:  {read: [ops], write: [ops]}   # reads no business data
+
+human_approval:            # ET5: steps that pause for a person
+  - imputation_write       # mass imputation into Silver
+  - gold_write             # any write to Gold
+  - reidentification       # never automated
+
+privacy:
+  pseudonym_prefix: ECOLE_
+  k_threshold: 5           # do not show groups with fewer than 5 schools
+
+imputation:
+  mask_rates: [0.05, 0.15, 0.30]
+  seed: 42
+  knn_neighbors: 5
+
+inputs:                    # agent-zone files (already pseudonymised by scripts/pseudonymise_sources.py)
+  performance: data/fake/agent_zone/fichier_merged.csv
+  competence: data/fake/agent_zone/Score_par_competenceFinal.csv
+  couverture: data/fake/agent_zone/df_couverture.csv
+  quality_rules: docs/inputs/bi2026_quality_rules.md

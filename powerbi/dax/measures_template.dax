@@ -1,0 +1,58 @@
+// New measures for AI-Based BI, written for YOUR BI 2026 model (table "Mesures").
+// Names used: Fact_Performance, Fact_Connectivite, Fact_Competence, Dim_Etablissement (Cle_etab,
+// Type_etablissement, Libelle), Dim_Task (Points_max). Keep all your BI 2026 measures as they are.
+//
+// Two new columns are needed in Fact_Connectivite (from Gold): Est_impute (TRUE/FALSE) and
+// Methode_imputation (text). In Power Query: add them to the Fact_Connectivite query from
+// gold.fact_connectivite (est_impute, methode_imputation) and set Est_impute to True/False type.
+// Cle_etab and Libelle must now hold the pseudonym (ECOLE_XXXXXXXX), never the real name.
+
+// ---------- One single "average score" (BR5) ----------
+// Keep [Score Moyen Equipe] as THE average score. [Gold Score Moyen] and [Score Moyen Task]
+// measure other things: rename them so nobody reads them as "the" average, e.g.
+//   Gold Score Moyen  -> "Controle Gold Score Equipe" (check only, hide it)
+//   Score Moyen Task  -> "Score Moyen par Exercice"
+
+// ---------- Imputed data shown to decision-makers (Scenario A, BR8) ----------
+Nb Etab Imputes =
+CALCULATE ( DISTINCTCOUNT ( Fact_Connectivite[Cle_etab] ), Fact_Connectivite[Est_impute] = TRUE () )
+
+Part Imputee =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Est_impute] = TRUE () ),
+    COUNTROWS ( Fact_Connectivite )
+)
+
+Libelle Part Imputee =
+"Dont " & FORMAT ( [Part Imputee], "0.0%" ) & " de lignes de connectivite imputees"
+
+% Bonne Connectivite (hors imputees) =
+DIVIDE (
+    CALCULATE ( [Nb Etab Bonne], Fact_Connectivite[Est_impute] = FALSE () ),
+    CALCULATE ( [Nb Etablissements], Fact_Connectivite[Est_impute] = FALSE () )
+)
+
+Ecart Bonne Connectivite du a l imputation =
+[% Bonne Connectivite] - [% Bonne Connectivite (hors imputees)]
+
+// ---------- k >= 5 rule (Scenario B, re-identification risk) ----------
+// Blank any value computed on fewer than 5 schools. Use the "Safe" versions on national and
+// regional pages (a governorate with 2 schools would expose them).
+Nb Etab Contexte =
+DISTINCTCOUNT ( Fact_Performance[Cle_etab] )
+
+Score Moyen Equipe (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Moyen Equipe], BLANK () )
+
+% Bonne Connectivite (Safe) =
+IF ( [Nb Etablissements] >= 5, [% Bonne Connectivite], BLANK () )
+
+Score Moyen Competence (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Moyen Competence], BLANK () )
+
+// ---------- Director page title (only place a real name may appear, through RLS) ----------
+// Needs the separate Ecole_Noms table described in powerbi/rls_roles.md.
+Titre Ecole =
+VAR p = SELECTEDVALUE ( Dim_Etablissement[Cle_etab] )
+VAR n = LOOKUPVALUE ( Ecole_Noms[Nom_reel], Ecole_Noms[Cle_etab], p )
+RETURN IF ( ISBLANK ( n ), p, n )

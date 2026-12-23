@@ -1,0 +1,60 @@
+# Real structure of the three teacher files (from the BI 2026 profiling, 18 Dec 2026).
+# Canonical names (left) are used everywhere in the code. sensitive: true = real names, protected zone only.
+performance:
+  file: fichier_merged.csv          # 72 223 rows, 1 row = 1 candidate x 1 task, separator ";"
+  sep: ";"
+  columns:
+    id_candidat:     {source: "id_candidat", type: string}        # 18-digit ids: ALWAYS string, never float
+    id_equipe:       {source: "id_equipe", type: string}
+    num_equipe:      {source: "num_equipe", type: int}             # ignored in Gold (BI 2026 choice)
+    nombre_equipe:   {source: "Nombre_equipe", type: int}          # team size
+    score_total:     {source: "Score_Total_equipe", type: double}  # repeated on every row of the team
+    task:            {source: "Task", type: string}
+    score_task:      {source: "Score_task", type: double}
+    etablissement:   {source: "Etablissement", type: string, sensitive: true}
+    region:          {source: "Region_etablissement", type: string}
+    unnamed_9:       {source: "Unnamed: 9", type: string, confirm: true}   # unknown content: NOT given to the agents until someone checks it
+    code_zipe:       {source: "code_zipe", type: string, confirm: true}     # not needed by any KPI, a postal code helps re-identify
+    pays:            {source: "Pays", type: string}
+  # the 9 CT columns are also present in this file (5 023 missing); BI 2026 took CT scores from the competence file
+
+competence:
+  file: Score_par_competenceFinal.csv   # 6 902 candidates, 3 header lines, separator ";"
+  sep: ";"
+  layout: three_header_rows             # line 1 = SR category, line 2 = SR sub-skill, line 3 = id_candidat + CT names
+  id_column: id_candidat
+  ct_competencies:                      # order = competence_id 1..9 (BI 2026 dim_competence)
+    - Reformulating problem
+    - Recursive
+    - Abstraction and modeling
+    - Decomposition
+    - Evaluating
+    - hypothesis generation
+    - heuristic reasoning
+    - Data management-processing
+    - Data management-Representation
+  columns:                              # canonical ct_1..ct_9 = competence_id 1..9 (see config/competence_ref.csv)
+    id_candidat: {source: "id_candidat", type: string}
+    ct_1: {source: "Reformulating problem", type: double}
+    ct_2: {source: "Recursive", type: double}
+    ct_3: {source: "Abstraction and modeling", type: double}
+    ct_4: {source: "Decomposition", type: double}
+    ct_5: {source: "Evaluating", type: double}
+    ct_6: {source: "hypothesis generation", type: double}
+    ct_7: {source: "heuristic reasoning", type: double}
+    ct_8: {source: "Data management-processing", type: double}
+    ct_9: {source: "Data management-Representation", type: double}
+
+couverture:
+  file: df_couverture.csv           # 196 rows, 1 row = 1 school x 1 year (2016, 2017), separator ","
+  sep: ","
+  columns:
+    etablissement:   {source: "Etablissement", type: string, sensitive: true}
+    region:          {source: "Region_etablissement", type: string}
+    pays:            {source: "Pays", type: string}
+    annee:           {source: "Year", type: int}
+    gouvernorat:     {source: "Gouvernorat", type: string}
+    connexion:       {source: "Connexion de l'etablissement", type: string}   # 140 / 196 missing
+    couverture:      {source: "couverture d'internet", type: string}          # 4G, 2G/EDGE, ... (9 missing)
+    qualification:   {source: "Qualification", type: string}                  # urbaine / rural, NOT the network (9 missing)
+    connectivite_source: {source: "Connectivité", type: double}               # 149 missing
