@@ -34,7 +34,7 @@ GROUP BY
 - Mauvaise: 211.26
 - Information insuffisante: 197.27
 
-**Evaluator:** The verdict is incorrect because the analyst's SQL query is grouping by "etat_historique" (region) but the expected result is grouped by a different set of region names ("oued meliz", "tataouine", etc.) that are not present in the provided data.
+**Evaluator:** The verdict is incorrect because the analyst's SQL query is grouping by "etat_historique" (region) but the expected result is grouped by a different set of region names ([two places with fewer than 5 schools, names removed], etc.) that are not present in the provided data.
 
 ## N3 (national): wrong
 **Question:** How many schools have an average team score below 85% of the national average?
