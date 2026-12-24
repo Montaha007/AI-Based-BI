@@ -1,0 +1,6 @@
+# Replaces the "models" part of settings.yaml when .env has AIBI_MODELS_FILE=models_16gb.yaml.
+# Used for the runs of 24 December 2026 (32 GB of RAM, graphics card with 8 GB).
+coder: qwen2.5-coder:7b
+reasoner: qwen2.5-coder:7b
+judge: llama3.1:8b
+num_gpu:          # empty: Ollama decides (graphics card if it works)

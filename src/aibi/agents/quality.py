@@ -77,6 +77,12 @@ class QualityAgent(BaseAgent):
             n = int(run_guarded("quality", sql).iloc[0, 0])
             rows.append({"table": table, "rule": rule["name"], "predicate": rule["predicate"],
                          "action": rule["action"], "origin": rule["origin"], "rows_affected": n})
+        cols = run_guarded("quality", f"SELECT * FROM {schema('bronze')}.{table} LIMIT 0").columns
+        data = ", ".join(c for c in cols if not c.startswith("_"))
+        n = int(run_guarded("quality", f"SELECT (SELECT COUNT(*) FROM {schema('bronze')}.{table}) - COUNT(*) AS n "
+                                       f"FROM (SELECT DISTINCT {data} FROM {schema('bronze')}.{table}) d").iloc[0, 0])
+        rows.append({"table": table, "rule": "exact duplicate rows", "predicate": "SELECT DISTINCT", "action": "drop",
+                     "origin": "code", "rows_affected": n})
         report = pd.DataFrame(rows, columns=["table", "rule", "predicate", "action", "origin", "rows_affected"])
         self.log(f"anomaly_report:{table}", plan.get("rules"), report.to_dict(orient="records"))
         return report

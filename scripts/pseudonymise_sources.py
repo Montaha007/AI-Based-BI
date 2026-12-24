@@ -1,4 +1,4 @@
-"""PROTECTED ZONE step (run by an authorised person, never by an agent or Claude on real data).
+"""PROTECTED ZONE step (run by an authorised person, never by an agent or any AI tool on real data).
 
 Works on the three teacher files in their real layout:
   fichier_merged.csv            (";")  has school names  -> pseudonymised

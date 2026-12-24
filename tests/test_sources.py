@@ -20,6 +20,14 @@ def test_competence_file_three_header_lines(tmp_path):
     assert list(corrupted_ids(data["id_candidat"])) == [False, True]
 
 
+def test_merged_category_cells_are_filled(tmp_path):
+    f = tmp_path / "comp.csv"
+    f.write_text("Sub skills of RL/SR;Experimental Design;;Quantitative\nSub SR;a;b;c\nid_candidat;X;Y;Z\n638365660486491761;1;2;3\n",
+                 encoding="utf-8")
+    _, ref = read_competence_file(f)
+    assert ref["sr_category"].tolist() == ["Experimental Design", "Experimental Design", "Quantitative"]
+
+
 def test_to_number_handles_commas_and_blanks():
     assert list(to_number(pd.Series(["1,5", " 2 ", "", None, "abc"])).fillna(-1)) == [1.5, 2.0, -1, -1, -1]
 

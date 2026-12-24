@@ -10,10 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser()
 ap.add_argument("--run-id", required=True)
 ap.add_argument("--answers", default="logs/eval_real_data.csv")
+ap.add_argument("--logs", default="logs", help="folder of the run")
+ap.add_argument("--out", default="agent_outputs")
 a = ap.parse_args()
-out = ROOT / "agent_outputs"
-out.mkdir(exist_ok=True)
-logs = ROOT / "logs"
+out = ROOT / a.out
+out.mkdir(parents=True, exist_ok=True)
+logs = ROOT / a.logs
 rows = [json.loads(x) for x in (logs / "agent_log.jsonl").open(encoding="utf-8")]
 rows = [r for r in rows if r["run_id"] == a.run_id]
 
@@ -36,6 +38,7 @@ for agent, name, extra in FILES:
          "`accepted` / `ok`: the answer is used. `rejected`: sent back. `fallback`: the hand-written version is used.\n"]
     for r in mine:
         t.append(f"## {r['step']}  ({r['status']}, {r['ts'][11:]})")
+        t.append(f"Prompt: `{r['prompt_version']}`. Model: `{r['model']}`.\n")
         body = str(r["output_summary"] or "").strip()
         t.append(body if body.startswith("```") else f"```text\n{body}\n```")
         if r["error"]:
@@ -46,6 +49,13 @@ for agent, name, extra in FILES:
             t += [f"## Result file: {f.name}", table(f), ""]
     (out / f"{name}.md").write_text("\n".join(t), encoding="utf-8")
     print(f"{name}.md: {len(mine)} steps")
+
+people = [r for r in rows if r["agent"] == "human"]
+if people:      # runs made since 24 December 2026: before, the answers of the person were not logged
+    t = ["# Human approvals", f"Run {a.run_id}.\n", "| When | What | Decision | Answer |", "| --- | --- | --- | --- |"]
+    t += [f"| {r['ts']} | {r['step']} | {r['status']} | `{r['output_summary']}` |" for r in people]
+    (out / "7_human_approvals.md").write_text("\n".join(t) + "\n", encoding="utf-8")
+    print(f"7_human_approvals.md: {len(people)}")
 
 ans = ROOT / a.answers
 if ans.exists():

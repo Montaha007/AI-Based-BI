@@ -1,5 +1,5 @@
 """Creates a FAKE dataset in the EXACT layout of the three teacher files, so everything can be built
-and tested before touching the real data, and shared with Claude. All school names are invented.
+and tested before touching the real data, and shown to an AI tool. All school names are invented.
 
 Writes, in data/fake/raw/ (the "protected zone" of the fake world):
   fichier_merged.csv              ";"  1 row = 1 candidate x 1 task, same 21 columns as the real file

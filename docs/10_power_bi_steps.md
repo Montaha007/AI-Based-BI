@@ -1,10 +1,10 @@
 # Power BI: what to do, in order
 
 Work on a COPY of your BI 2026 report (`File > Save as`, for example `AI_Based_BI.pbix`). The tables below hold codes
-only, never a school name. They have the same table and column names as your BI 2026 model.
+only, never a school name. The tables have the names of your BI 2026 model; some columns differ and must be mapped again.
 
 ## 1. Load the six tables
-Folder: `D:\GL\15H\Ai Agent\data\gold_export\powerbi` (made by `python scripts/export_powerbi.py`).
+Folder: `data\gold_export\powerbi` of this repository (made by `python scripts/export_powerbi.py`).
 
 | File | One row per |
 |---|---|
@@ -47,7 +47,8 @@ Check with one card per measure, with no filter:
 | Lignes Bonne Connectivite | 0.740 |
 | Part Imputee | 0.050 |
 
-A different value: send the measure name and the value you see. These formulas have not been run in Power BI yet.
+A different value: send the measure name and the value you see. Run in Power BI on 24 December 2026: the 10 values match
+(`11_kpi_three_way_check.md`).
 
 ## 4. Imputed data (BR8)
 Put a card with `Part Imputee` on the connectivity page. Then add the "Safe" measures of

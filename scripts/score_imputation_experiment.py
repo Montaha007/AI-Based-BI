@@ -31,8 +31,7 @@ for rate in cfg["mask_rates"]:
     masked, _ = mask_values(df, ["score_total"], rate, cfg["seed"])
     for name, fn in METHODS.items():
         done = fn(masked, ["score_total"], k=cfg["knn_neighbors"], feature_cols=features)
-        gap.append({"rate": rate, "method": name, "region_mean_abs_gap": (done.groupby("region").score_total.mean() - truth).abs().mean(),
-                    "variance_ratio": done.score_total.var() / df.score_total.var()})
+        gap.append({"rate": rate, "method": name, "region_mean_abs_gap": (done.groupby("region").score_total.mean() - truth).abs().mean()})
 res = res.merge(pd.DataFrame(gap), on=["rate", "method"])
 res.to_csv(ROOT / "logs" / "imputation_scores_experiment.csv", index=False)
 print(f"{len(df)} teams\n", res.round(3).to_string(index=False))

@@ -33,6 +33,14 @@ cleaning by agents**. This resolves the Scenario A × B conflict: TF-IDF needs r
 runs there, as code, and the agents only ever see `ECOLE_XXXXXXXX`. Two spellings of one school
 get one pseudonym because matching happens before hashing.
 
+## Where the chain ran
+- **On a PC.** The agents ran on 23 December 2026 with DuckDB, a local database with the same three layers.
+  The files with real names never left the protected zone of that PC.
+- **Then copied to Databricks.** `scripts/copy_to_databricks.py` creates the tables with `CREATE TABLE`, which gives
+  Delta tables in Databricks: 19 coded tables in `bronze_ai`, `silver_ai` and `gold_ai` (see `RUN_ME.md`).
+- **What this changes.** Bronze, Silver and Gold exist in Databricks, but the agents did not write them there directly. The code has a
+  Databricks backend (`AIBI_BACKEND=databricks`) and notebooks for it; the agents have not been run with it.
+
 ## If the volume is multiplied by 100
 - Replace pandas loaders with Spark (`read_files`, Delta) and run the cleaning SQL on the warehouse.
 - Pseudonymiser: blocking by governorate before TF-IDF to keep comparisons linear.

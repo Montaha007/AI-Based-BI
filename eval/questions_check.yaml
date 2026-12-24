@@ -1,0 +1,8 @@
+# 6 more questions, written on 24 December 2026 after the prompt analyst_v4 and before its first run.
+# questions_new.yaml had already been answered with v2 when v4 was written, so it is no longer a blind test for v4: this file is.
+- {id: Y1, profile: national, question: "How many schools have an average team score above 130?"}
+- {id: Y2, profile: national, question: "How many teams took part in each type of school?"}
+- {id: Y3, profile: director, question: "What is the best team score of ECOLE_0005, and what is the best team score of all schools?"}
+- {id: Y4, profile: pedagogical_expert, question: "How many teams scored zero in total, and how many teams are there with a total score?"}
+- {id: Y5, profile: pedagogical_expert, question: "What is the average score of each task, from lowest to highest?"}
+- {id: Y6, profile: digital_transformation, question: "How many connectivity rows of 2016 have no value for the internet connection?"}

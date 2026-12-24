@@ -1,0 +1,291 @@
+measure,cut,groups,hidden,different,result
+Score Max Equipe,total,1,0,0,same
+Score Max Equipe,by governorate,10,0,0,same
+Score Max Equipe,by type,6,0,0,same
+Score Max Equipe,by governorate and type,36,0,0,same
+Score Max Equipe,by school,105,0,0,same
+Score Min Equipe,total,1,0,0,same
+Score Min Equipe,by governorate,10,0,0,same
+Score Min Equipe,by type,6,0,0,same
+Score Min Equipe,by governorate and type,36,0,0,same
+Score Min Equipe,by school,105,0,0,same
+Score Moyen National,total,1,0,0,same
+Score Moyen National,by governorate,10,0,0,same
+Score Moyen National,by type,6,0,0,same
+Score Moyen National,by governorate and type,47,0,0,same
+Score Moyen National,by school,177,0,0,same
+Ecart vs National,total,1,0,0,same
+Ecart vs National,by governorate,10,0,0,same
+Ecart vs National,by type,6,0,0,same
+Ecart vs National,by governorate and type,36,0,0,same
+Ecart vs National,by school,105,0,0,same
+Statut Etablissement,total,1,0,0,same
+Statut Etablissement,by governorate,10,0,0,same
+Statut Etablissement,by type,6,0,0,same
+Statut Etablissement,by governorate and type,36,0,0,same
+Statut Etablissement,by school,105,0,0,same
+Score Moyen Etab Similaires,total,1,0,0,same
+Score Moyen Etab Similaires,by governorate,10,0,0,same
+Score Moyen Etab Similaires,by type,6,0,0,same
+Score Moyen Etab Similaires,by governorate and type,47,0,0,same
+Score Moyen Etab Similaires,by school,177,0,0,same
+Score Competence National,total,1,0,0,same
+Score Competence National,by governorate,10,0,0,same
+Score Competence National,by type,6,0,0,same
+Score Competence National,by governorate and type,47,0,0,same
+Score Competence National,by school,177,0,0,same
+Ecart Competence vs National,total,1,0,0,same
+Ecart Competence vs National,by governorate,10,0,0,same
+Ecart Competence vs National,by type,6,0,0,same
+Ecart Competence vs National,by governorate and type,36,0,0,same
+Ecart Competence vs National,by school,105,0,0,same
+Desequilibre Profil,total,1,0,0,same
+Desequilibre Profil,by governorate,10,0,0,same
+Desequilibre Profil,by type,6,0,0,same
+Desequilibre Profil,by governorate and type,36,0,0,same
+Desequilibre Profil,by school,105,0,0,same
+Amplitude Profil,total,1,0,0,same
+Amplitude Profil,by governorate,10,0,0,same
+Amplitude Profil,by type,6,0,0,same
+Amplitude Profil,by governorate and type,36,0,0,same
+Amplitude Profil,by school,105,0,0,same
+Score SR Moyen,total,1,0,0,same
+Score SR Moyen,by governorate,10,0,0,same
+Score SR Moyen,by type,6,0,0,same
+Score SR Moyen,by governorate and type,36,0,0,same
+Score SR Moyen,by school,105,0,0,same
+Nb Etab Connectes,total,1,0,0,same
+Nb Etab Connectes,by governorate,7,0,0,same
+Nb Etab Connectes,by type,5,0,0,same
+Nb Etab Connectes,by governorate and type,21,0,0,same
+Nb Etab Connectes,by school,41,0,0,same
+Nb Etab Non Connectes,total,1,0,0,same
+Nb Etab Non Connectes,by governorate,5,0,0,same
+Nb Etab Non Connectes,by type,5,0,0,same
+Nb Etab Non Connectes,by governorate and type,7,0,0,same
+Nb Etab Non Connectes,by school,9,0,0,same
+Nb Etab Non Renseignes,total,1,0,0,same
+Nb Etab Non Renseignes,by governorate,10,0,0,same
+Nb Etab Non Renseignes,by type,6,0,0,same
+Nb Etab Non Renseignes,by governorate and type,42,0,0,same
+Nb Etab Non Renseignes,by school,122,0,0,same
+Nb Etab Bonne,total,1,0,0,same
+Nb Etab Bonne,by governorate,10,0,0,same
+Nb Etab Bonne,by type,6,0,0,same
+Nb Etab Bonne,by governorate and type,44,0,0,same
+Nb Etab Bonne,by school,125,0,0,same
+Nb Etab Mauvaise,total,1,0,0,same
+Nb Etab Mauvaise,by governorate,3,0,0,same
+Nb Etab Mauvaise,by type,4,0,0,same
+Nb Etab Mauvaise,by governorate and type,4,0,0,same
+Nb Etab Mauvaise,by school,6,0,0,same
+% Bonne Connectivite,total,1,0,0,same
+% Bonne Connectivite,by governorate,10,0,0,same
+% Bonne Connectivite,by type,6,0,0,same
+% Bonne Connectivite,by governorate and type,44,0,0,same
+% Bonne Connectivite,by school,131,0,0,same
+% Couverture 4G,total,1,0,0,same
+% Couverture 4G,by governorate,10,0,0,same
+% Couverture 4G,by type,6,0,0,same
+% Couverture 4G,by governorate and type,47,0,0,same
+% Couverture 4G,by school,170,0,0,same
+% Bonne 2016,total,1,0,0,same
+% Bonne 2016,by governorate,10,0,0,same
+% Bonne 2016,by type,5,0,0,same
+% Bonne 2016,by governorate and type,30,0,0,same
+% Bonne 2016,by school,58,0,0,same
+% Bonne 2017,total,1,0,0,same
+% Bonne 2017,by governorate,10,0,0,same
+% Bonne 2017,by type,6,0,0,same
+% Bonne 2017,by governorate and type,41,0,0,same
+% Bonne 2017,by school,82,0,0,same
+Evolution Connectivite,total,1,0,0,same
+Evolution Connectivite,by governorate,10,0,0,same
+Evolution Connectivite,by type,5,0,0,same
+Evolution Connectivite,by governorate and type,27,0,0,same
+Evolution Connectivite,by school,9,0,0,same
+Tendance,total,1,0,0,same
+Tendance,by governorate,10,0,0,same
+Tendance,by type,6,0,0,same
+Tendance,by governorate and type,47,0,0,same
+Tendance,by school,177,0,0,same
+Score Moyen par Exercice,total,1,0,0,same
+Score Moyen par Exercice,by governorate,10,0,0,same
+Score Moyen par Exercice,by type,6,0,0,same
+Score Moyen par Exercice,by governorate and type,36,0,0,same
+Score Moyen par Exercice,by school,105,0,0,same
+Tri plus faibles,total,1,0,0,same
+Tri plus faibles,by governorate,10,0,0,same
+Tri plus faibles,by type,6,0,0,same
+Tri plus faibles,by governorate and type,47,0,0,same
+Tri plus faibles,by school,177,0,0,same
+Taux Reussite National,total,1,0,0,same
+Taux Reussite National,by governorate,10,0,0,same
+Taux Reussite National,by type,6,0,0,same
+Taux Reussite National,by governorate and type,47,0,0,same
+Taux Reussite National,by school,177,0,0,same
+Ecart Task vs National,total,1,0,0,same
+Ecart Task vs National,by governorate,10,0,0,same
+Ecart Task vs National,by type,6,0,0,same
+Ecart Task vs National,by governorate and type,36,0,0,same
+Ecart Task vs National,by school,105,0,0,same
+Nb Etab Imputes,total,1,0,0,same
+Nb Etab Imputes,by governorate,5,0,0,same
+Nb Etab Imputes,by type,5,0,0,same
+Nb Etab Imputes,by governorate and type,7,0,0,same
+Nb Etab Imputes,by school,9,0,0,same
+% Bonne Connectivite (hors imputees),total,1,0,0,same
+% Bonne Connectivite (hors imputees),by governorate,10,0,0,same
+% Bonne Connectivite (hors imputees),by type,6,0,0,same
+% Bonne Connectivite (hors imputees),by governorate and type,42,0,0,same
+% Bonne Connectivite (hors imputees),by school,125,0,0,same
+Ecart Bonne Connectivite du a l imputation,total,1,0,0,same
+Ecart Bonne Connectivite du a l imputation,by governorate,10,0,0,same
+Ecart Bonne Connectivite du a l imputation,by type,6,0,0,same
+Ecart Bonne Connectivite du a l imputation,by governorate and type,44,0,0,same
+Ecart Bonne Connectivite du a l imputation,by school,131,0,0,same
+Lignes Bonne avant imputation,total,1,0,0,same
+Lignes Bonne avant imputation,by governorate,10,0,0,same
+Lignes Bonne avant imputation,by type,6,0,0,same
+Lignes Bonne avant imputation,by governorate and type,42,0,0,same
+Lignes Bonne avant imputation,by school,119,0,0,same
+Impact imputation,total,1,0,0,same
+Impact imputation,by governorate,10,0,0,same
+Impact imputation,by type,6,0,0,same
+Impact imputation,by governorate and type,44,0,0,same
+Impact imputation,by school,125,0,0,same
+Nb Etab Contexte,total,1,0,0,same
+Nb Etab Contexte,by governorate,10,0,0,same
+Nb Etab Contexte,by type,6,0,0,same
+Nb Etab Contexte,by governorate and type,36,0,0,same
+Nb Etab Contexte,by school,105,0,0,same
+Score Max Equipe (Safe),total,1,0,0,same
+Score Max Equipe (Safe),by governorate,7,0,0,same
+Score Max Equipe (Safe),by type,5,0,0,same
+Score Max Equipe (Safe),by governorate and type,4,0,0,same
+Score Max Equipe (Safe),by school,0,0,0,same
+Score Min Equipe (Safe),total,1,0,0,same
+Score Min Equipe (Safe),by governorate,7,0,0,same
+Score Min Equipe (Safe),by type,5,0,0,same
+Score Min Equipe (Safe),by governorate and type,4,0,0,same
+Score Min Equipe (Safe),by school,0,0,0,same
+Score SR Moyen (Safe),total,1,0,0,same
+Score SR Moyen (Safe),by governorate,7,0,0,same
+Score SR Moyen (Safe),by type,5,0,0,same
+Score SR Moyen (Safe),by governorate and type,4,0,0,same
+Score SR Moyen (Safe),by school,0,0,0,same
+Desequilibre Profil (Safe),total,1,0,0,same
+Desequilibre Profil (Safe),by governorate,7,0,0,same
+Desequilibre Profil (Safe),by type,5,0,0,same
+Desequilibre Profil (Safe),by governorate and type,4,0,0,same
+Desequilibre Profil (Safe),by school,0,0,0,same
+Score Moyen par Exercice (Safe),total,1,0,0,same
+Score Moyen par Exercice (Safe),by governorate,7,0,0,same
+Score Moyen par Exercice (Safe),by type,5,0,0,same
+Score Moyen par Exercice (Safe),by governorate and type,4,0,0,same
+Score Moyen par Exercice (Safe),by school,0,0,0,same
+Score Moyen Equipe (Safe),total,1,0,0,same
+Score Moyen Equipe (Safe),by governorate,7,0,0,same
+Score Moyen Equipe (Safe),by type,5,0,0,same
+Score Moyen Equipe (Safe),by governorate and type,4,0,0,same
+Score Moyen Equipe (Safe),by school,0,0,0,same
+Score Moyen Competence (Safe),total,1,0,0,same
+Score Moyen Competence (Safe),by governorate,7,0,0,same
+Score Moyen Competence (Safe),by type,5,0,0,same
+Score Moyen Competence (Safe),by governorate and type,4,0,0,same
+Score Moyen Competence (Safe),by school,0,0,0,same
+Taux Reussite Task (Safe),total,1,0,0,same
+Taux Reussite Task (Safe),by governorate,7,0,0,same
+Taux Reussite Task (Safe),by type,5,0,0,same
+Taux Reussite Task (Safe),by governorate and type,4,0,0,same
+Taux Reussite Task (Safe),by school,0,0,0,same
+Taux Score Zero (Safe),total,1,0,0,same
+Taux Score Zero (Safe),by governorate,7,0,0,same
+Taux Score Zero (Safe),by type,5,0,0,same
+Taux Score Zero (Safe),by governorate and type,4,0,0,same
+Taux Score Zero (Safe),by school,0,0,0,same
+Nb Candidats (Safe),total,1,0,0,same
+Nb Candidats (Safe),by governorate,7,0,0,same
+Nb Candidats (Safe),by type,5,0,0,same
+Nb Candidats (Safe),by governorate and type,4,0,0,same
+Nb Candidats (Safe),by school,0,0,0,same
+Nb Equipes (Safe),total,1,0,0,same
+Nb Equipes (Safe),by governorate,7,0,0,same
+Nb Equipes (Safe),by type,5,0,0,same
+Nb Equipes (Safe),by governorate and type,4,0,0,same
+Nb Equipes (Safe),by school,0,0,0,same
+% Couverture 4G (Safe),total,1,0,0,same
+% Couverture 4G (Safe),by governorate,10,0,0,same
+% Couverture 4G (Safe),by type,6,0,0,same
+% Couverture 4G (Safe),by governorate and type,10,0,0,same
+% Couverture 4G (Safe),by school,0,0,0,same
+Part Imputee (Safe),total,1,0,0,same
+Part Imputee (Safe),by governorate,5,0,0,same
+Part Imputee (Safe),by type,5,0,0,same
+Part Imputee (Safe),by governorate and type,1,0,0,same
+Part Imputee (Safe),by school,0,0,0,same
+Lignes Bonne Connectivite (Safe),total,1,0,0,same
+Lignes Bonne Connectivite (Safe),by governorate,10,0,0,same
+Lignes Bonne Connectivite (Safe),by type,6,0,0,same
+Lignes Bonne Connectivite (Safe),by governorate and type,10,0,0,same
+Lignes Bonne Connectivite (Safe),by school,0,0,0,same
+Lignes Bonne avant imputation (Safe),total,1,0,0,same
+Lignes Bonne avant imputation (Safe),by governorate,10,0,0,same
+Lignes Bonne avant imputation (Safe),by type,6,0,0,same
+Lignes Bonne avant imputation (Safe),by governorate and type,10,0,0,same
+Lignes Bonne avant imputation (Safe),by school,0,0,0,same
+Impact imputation (Safe),total,1,0,0,same
+Impact imputation (Safe),by governorate,10,0,0,same
+Impact imputation (Safe),by type,6,0,0,same
+Impact imputation (Safe),by governorate and type,10,0,0,same
+Impact imputation (Safe),by school,0,0,0,same
+% Bonne Connectivite (Safe),total,1,0,0,same
+% Bonne Connectivite (Safe),by governorate,9,0,0,same
+% Bonne Connectivite (Safe),by type,5,0,0,same
+% Bonne Connectivite (Safe),by governorate and type,7,0,0,same
+% Bonne Connectivite (Safe),by school,0,0,0,same
+% Bonne 2016 (Safe),total,1,0,0,same
+% Bonne 2016 (Safe),by governorate,6,0,0,same
+% Bonne 2016 (Safe),by type,5,0,0,same
+% Bonne 2016 (Safe),by governorate and type,2,0,0,same
+% Bonne 2016 (Safe),by school,0,0,0,same
+% Bonne 2017 (Safe),total,1,0,0,same
+% Bonne 2017 (Safe),by governorate,7,0,0,same
+% Bonne 2017 (Safe),by type,5,0,0,same
+% Bonne 2017 (Safe),by governorate and type,1,0,0,same
+% Bonne 2017 (Safe),by school,0,0,0,same
+Evolution Connectivite (Safe),total,1,0,0,same
+Evolution Connectivite (Safe),by governorate,5,0,0,same
+Evolution Connectivite (Safe),by type,5,0,0,same
+Evolution Connectivite (Safe),by governorate and type,1,0,0,same
+Evolution Connectivite (Safe),by school,0,0,0,same
+Nb Etablissements (Safe),total,1,0,0,same
+Nb Etablissements (Safe),by governorate,10,0,0,same
+Nb Etablissements (Safe),by type,6,0,0,same
+Nb Etablissements (Safe),by governorate and type,10,0,0,same
+Nb Etablissements (Safe),by school,0,0,0,same
+Nb Etab Connectes (Safe),total,1,0,0,same
+Nb Etab Connectes (Safe),by governorate,4,0,0,same
+Nb Etab Connectes (Safe),by type,4,0,0,same
+Nb Etab Connectes (Safe),by governorate and type,1,0,0,same
+Nb Etab Connectes (Safe),by school,0,0,0,same
+Nb Etab Non Connectes (Safe),total,1,0,0,same
+Nb Etab Non Connectes (Safe),by governorate,0,0,0,same
+Nb Etab Non Connectes (Safe),by type,0,0,0,same
+Nb Etab Non Connectes (Safe),by governorate and type,0,0,0,same
+Nb Etab Non Connectes (Safe),by school,0,0,0,same
+Nb Etab Non Renseignes (Safe),total,1,0,0,same
+Nb Etab Non Renseignes (Safe),by governorate,10,0,0,same
+Nb Etab Non Renseignes (Safe),by type,6,0,0,same
+Nb Etab Non Renseignes (Safe),by governorate and type,6,0,0,same
+Nb Etab Non Renseignes (Safe),by school,0,0,0,same
+Nb Etab a Accompagner (Safe),total,1,0,0,same
+Nb Etab a Accompagner (Safe),by governorate,3,0,0,same
+Nb Etab a Accompagner (Safe),by type,3,0,0,same
+Nb Etab a Accompagner (Safe),by governorate and type,0,0,0,same
+Nb Etab a Accompagner (Safe),by school,0,0,0,same
+Score Moyen Etab Similaires (Safe),total,1,0,0,same
+Score Moyen Etab Similaires (Safe),by governorate,10,0,0,same
+Score Moyen Etab Similaires (Safe),by type,5,0,0,same
+Score Moyen Etab Similaires (Safe),by governorate and type,43,0,0,same
+Score Moyen Etab Similaires (Safe),by school,172,0,0,same

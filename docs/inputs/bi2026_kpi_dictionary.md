@@ -24,7 +24,7 @@
 | Nb Etablissements | transformation | DISTINCTCOUNT(Fact_Connectivite[Cle_etab]) |
 | Nb Etab Connectes / Non Connectes / Non Renseignes | transformation | Connexion = "Connecté" / "Non connecté" / "Non renseigné" |
 | Nb Etab Bonne / Mauvaise | transformation | Etat_connectivite = "Bonne" / "Mauvaise" |
-| % Bonne Connectivite | transformation | Nb Etab Bonne / Nb Etablissements |
+| % Bonne Connectivite | transformation | Nb Etab Bonne / (Nb Etab Bonne + Nb Etab Mauvaise): schools without information are left out |
 | % Couverture 4G | transformation | CONTAINSSTRING(couverture d'internet, "4G") share |
 | % Bonne 2016 / % Bonne 2017, Evolution Connectivite, Tendance | transformation | year comparison |
 | Gold Nb Candidats / Gold Nb Equipes / Gold Score Moyen | check | same numbers read from the Gold tables |
@@ -34,6 +34,6 @@ Three different "average score" measures exist (Score Moyen Equipe, Gold Score M
 Task). Keep ONE: **Score Moyen Equipe** (team total, BI 2026 reference value 211.50) and say so.
 
 ## New measures for AI-Based BI
-- Imputed Share: share of Fact_Connectivite rows with est_impute = TRUE (shown next to every
-  connectivity visual).
+- Part Imputee (imputed share): share of Fact_Connectivite rows with est_impute = TRUE, shown on the connectivity page
+  and on the KPI check page.
 - Safe measures: return BLANK() when fewer than 5 schools are in the filter (k >= 5 rule).

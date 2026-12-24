@@ -3,8 +3,8 @@
 ## A. End to end from the source files (BR7) — teammate
 1. `python scripts/pseudonymise_sources.py --raw <teacher files> --out <agent zone> --protected <protected>` (protected zone; show `review_pairs.csv`, answer yes/no, re-run)
 2. `python -m aibi.orchestrator run` → note the run id
-3. At the imputation pause: show the chosen methods and the results CSV, answer `--answer yes`
-4. At the Gold pause: show the design JSON, answer `--answer yes`
+3. At the imputation pause: show the chosen methods and the results CSV, answer `--answer yes --by <first name>`
+4. At the Gold pause: show the design JSON, answer `--answer yes --by <first name>`
 5. Show `logs/agent_log.jsonl` filtered on the run id (ET3)
 
 ## B. Recovery after a failure (ET4) — teammate

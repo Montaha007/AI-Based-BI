@@ -8,7 +8,7 @@
 
 Usage:
   python -m aibi.orchestrator run                       # new run, stops at the first approval
-  python -m aibi.orchestrator resume --run-id <id> --answer yes
+  python -m aibi.orchestrator resume --run-id <id> --answer yes --by <first name>   # logged
   python -m aibi.orchestrator resume --run-id <id>      # after a failure: retries the failed step
   python -m aibi.orchestrator status --run-id <id>      # what is done, what it waits for
 Demo of the recovery (PowerShell): $env:AIBI_FAIL_AT="quality"; python -m aibi.orchestrator run
@@ -35,7 +35,7 @@ from .agents.kpi_dax import KpiDaxAgent
 from .agents.quality import QualityAgent, profile_table
 from .config import ROOT, env, settings
 from .guards import run_guarded
-from .logging_utils import LOG_DIR, new_run_id
+from .logging_utils import LOG_DIR, log_step, new_run_id
 
 LlmFactory = Callable[[str], Any] | None
 SOURCES = ("performance", "competence", "couverture")   # the three teacher files
@@ -57,6 +57,17 @@ def _maybe_fail(step: str, state: RunState) -> None:
         LOG_DIR.mkdir(parents=True, exist_ok=True)
         marker.touch()
         raise RuntimeError(f"Deliberate failure in step '{step}' (AIBI_FAIL_AT)")
+
+
+def _approved(state: RunState, step: str, asked, answer) -> bool:
+    """Reads the answer of the person and logs it (ET3, ET5): who, when, what was asked, yes or no.
+    The answer is "yes" / "no", or {"answer": "yes", "by": "first name"}."""
+    by = answer.get("by") if isinstance(answer, dict) else None
+    text = str(answer.get("answer") if isinstance(answer, dict) else answer).strip()
+    yes = text.lower() in {"yes", "y", "oui"}
+    log_step(state["run_id"], step, "human", "-", "-", asked, {"answer": text, "by": by or "name not given"},
+             "approved" if yes else "refused")
+    return yes
 
 
 def _done(state: RunState, step: str, note) -> dict:
@@ -119,7 +130,7 @@ def build_graph(llm_factory: LlmFactory = None, checkpointer=None):
         answer = interrupt({"approval": "imputation_write",
                             "question": "Write imputed values into Silver with these methods?",
                             "choice": state["notes"]["impute_plan"]["choice"]})
-        return {"imputation_approved": str(answer).strip().lower() in {"yes", "y", "oui"}}
+        return {"imputation_approved": _approved(state, "approve_imputation", state["notes"]["impute_plan"]["choice"], answer)}
 
     def impute_apply(state: RunState):
         _maybe_fail("impute_apply", state)
@@ -140,7 +151,7 @@ def build_graph(llm_factory: LlmFactory = None, checkpointer=None):
         design = state["notes"]["gold_propose"]
         answer = interrupt({"approval": "gold_write", "question": "Create these Gold tables?",
                             "tables": design.get("tables"), "sql": design.get("sql")})
-        return {"gold_approved": str(answer).strip().lower() in {"yes", "y", "oui"}}
+        return {"gold_approved": _approved(state, "approve_gold", {"tables": design.get("tables")}, answer)}
 
     def gold_apply(state: RunState):
         _maybe_fail("gold_apply", state)
@@ -184,7 +195,7 @@ def _print_pause(result, run_id):
     for it in result.get("__interrupt__", []) if isinstance(result, dict) else []:
         print("\n=== HUMAN APPROVAL NEEDED ===")
         print(json.dumps(it.value, indent=1, ensure_ascii=False, default=str))
-        print(f"Answer with: python -m aibi.orchestrator resume --run-id {run_id} --answer yes   (or no)")
+        print(f"Answer with: python -m aibi.orchestrator resume --run-id {run_id} --answer yes --by <your first name>   (or no)")
 
 
 def main():
@@ -192,6 +203,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--run-id")
     s = sub.add_parser("resume"); s.add_argument("--run-id", required=True); s.add_argument("--answer")
+    s.add_argument("--by", help="who answers: written in the activity log")
     t = sub.add_parser("status"); t.add_argument("--run-id", required=True)
     d = sub.add_parser("redo-gold"); d.add_argument("--run-id", required=True)   # design Gold again, then ask again
     a = ap.parse_args()
@@ -216,7 +228,7 @@ def main():
         elif a.cmd == "run":
             result = graph.invoke({"run_id": run_id, "done": [], "notes": {}}, config)
         elif a.answer:
-            result = graph.invoke(Command(resume=a.answer), config)
+            result = graph.invoke(Command(resume={"answer": a.answer, "by": a.by}), config)
         else:
             result = graph.invoke(None, config)  # retry from the failed step
     except Exception as e:

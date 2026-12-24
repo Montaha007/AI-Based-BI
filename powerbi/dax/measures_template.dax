@@ -27,10 +27,8 @@ Libelle Part Imputee =
 "Dont " & FORMAT ( [Part Imputee], "0.0%" ) & " de lignes de connectivite imputees"
 
 % Bonne Connectivite (hors imputees) =
-DIVIDE (
-    CALCULATE ( [Nb Etab Bonne], Fact_Connectivite[Est_impute] = FALSE () ),
-    CALCULATE ( [Nb Etablissements], Fact_Connectivite[Est_impute] = FALSE () )
-)
+// same formula as [% Bonne Connectivite] (Bonne / (Bonne + Mauvaise)), otherwise the difference below means nothing
+CALCULATE ( [% Bonne Connectivite], Fact_Connectivite[Est_impute] = FALSE () )
 
 Ecart Bonne Connectivite du a l imputation =
 [% Bonne Connectivite] - [% Bonne Connectivite (hors imputees)]

@@ -1,0 +1,102 @@
+id,profile,question,verdict,note,analyst_sql,answer
+X1,national,What is the average team score for each type of school?,correct,,"SELECT 
+    e.type_etablissement, 
+    AVG(pe.score_total) AS average_team_score
+FROM 
+    gold.fact_performance_equipe pe
+JOIN 
+    gold.dim_etablissement e ON pe.school_pseudo = e.school_pseudo
+GROUP BY 
+    e.type_etablissement;","The average team score for each type of school is as follows:
+
+- Lycée: 239.62
+- École primaire: 162.62
+- Collège: 232.34
+- École préparatoire: 184.19
+- Autre: 195.83
+- École: 260.00"
+X2,national,How many schools have at least 10 teams?,partial,"The analyst's SQL query is partially correct, but it only returns the count of teams for each school, whereas the expected result is the total count of schools with at least 10 teams.","SELECT COUNT(*) 
+FROM gold.dim_etablissement e
+JOIN gold.fact_performance_equipe f ON e.school_pseudo = f.school_pseudo
+GROUP BY e.school_pseudo
+HAVING COUNT(f.id_equipe) >= 10;",There are 40 schools that have at least 10 teams.
+X3,director,"For ECOLE_37B8E09D, which 3 tasks have the lowest success rate (score divided by the task's maximum points)?",correct,,"SELECT 
+    t.task,
+    AVG(f.score_task) / t.points_max AS success_rate
+FROM 
+    gold.fact_performance_task f
+JOIN 
+    gold.dim_task t ON f.task = t.task
+JOIN 
+    gold.dim_etablissement e ON f.school_pseudo = e.school_pseudo
+WHERE 
+    e.school_pseudo = 'ECOLE_37B8E09D'
+GROUP BY 
+    t.task, t.points_max
+ORDER BY 
+    success_rate ASC
+LIMIT 3;","```sql
+SELECT 
+    t.task,
+    AVG(f.score_task) / t.points_max AS success_rate
+FROM 
+    gold.fact_performance_task f
+JOIN 
+    gold.dim_task t ON f.task = t.task
+JOIN 
+    gold.dim_etablissement e ON f.school_pseudo = e.school_pseudo
+WHERE 
+    e.school_pseudo = 'ECOLE_37B8E09D'
+GROUP BY 
+    t.task, t.points_max
+ORDER BY 
+    success_rate ASC
+LIMIT 3;
+```"
+X4,director,How many candidates and how many teams does ECOLE_37B8E09D have?,correct,,"SELECT 
+    COUNT(DISTINCT id_candidat) AS nombre_candidats,
+    COUNT(DISTINCT id_equipe) AS nombre_equipes
+FROM 
+    gold.fact_participation
+WHERE 
+    school_pseudo = 'ECOLE_37B8E09D';",ECOLE_37B8E09D has 782 candidates and 455 teams.
+X5,pedagogical_expert,Which 5 tasks have the highest share of scores equal to zero?,wrong,"The analyst's SQL query is wrong because it counts the number of zero scores for each task, whereas the expected result calculates the proportion of zero scores for each task.","SELECT 
+    task, 
+    COUNT(*) AS zero_score_count
+FROM 
+    gold.fact_performance_task
+WHERE 
+    score_task = 0
+GROUP BY 
+    task
+ORDER BY 
+    zero_score_count DESC
+LIMIT 5;","The 5 tasks with the highest share of scores equal to zero are:
+
+1. Tas de graines with 1341 zero scores.
+2. Poesie with 1173 zero scores.
+3. Photos du jeu with 996 zero scores.
+4. Remplacements with 817 zero scores.
+5. Totaux casses with 623 zero scores."
+X6,pedagogical_expert,What is the average score of each scientific reasoning category?,correct,,"SELECT 
+    d.sr_category, 
+    AVG(f.score) AS average_score
+FROM 
+    gold.fact_competence f
+JOIN 
+    gold.dim_competence d ON f.competence_id = d.competence_id
+WHERE 
+    f.annee = 2018
+GROUP BY 
+    d.sr_category;","The average scores for each scientific reasoning category in 2018 are as follows:
+- Data analysis: 44.80
+- Quantitative: 30.95
+- Hypothetico-deductive reasoning: 53.79
+- Experimental Design: 40.59"
+X7,digital_transformation,How many schools had good connectivity in 2016 and how many in 2017?,correct,,"SELECT annee, COUNT(*) AS nombre_ecoles_connectees
+FROM gold.fact_connectivite
+WHERE etat_connectivite = 'bonne'
+GROUP BY annee;","In 2016, 56 schools had good connectivity, and in 2017, 78 schools had good connectivity."
+X8,digital_transformation,What share of the connectivity rows has imputed values?,wrong,"The analyst's SQL query incorrectly calculates the share of imputed values as the average of imputed values, rather than the proportion of rows with imputed values.","SELECT AVG(CAST(est_impute AS INT)) AS share_imputed
+FROM gold.fact_connectivite
+WHERE annee = 2018;",The share of the connectivity rows that has imputed values is 0.25.

@@ -6,8 +6,9 @@
   step to `gold.dim_etablissement.school_pseudo` instead. Every page uses these columns.
 - `Ecole_Noms` is a small separate table: `Cle_etab`, `Nom_reel`, `Email_directeur`.
   Load it from `protected.school_mapping` with the **authorised** account only (never from Gold).
-  Relationship: `Ecole_Noms[Cle_etab]` 1 to 1 `Dim_Etablissement[Cle_etab]`, single direction
-  (Ecole_Noms filters nothing else). Hide the table from report view.
+  Relationship: `Ecole_Noms[Cle_etab]` many to one `Dim_Etablissement[Cle_etab]`, single direction
+  (Ecole_Noms filters nothing else). Not 1 to 1: Power BI makes a 1 to 1 relationship filter both ways, so the
+  role would also hide the other schools. Hide the table from report view.
 - Only one visual (the director page title card, measure `[Titre Ecole]`) shows `Nom_reel`.
 
 ## Roles (Modeling > Manage roles)

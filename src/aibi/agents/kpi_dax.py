@@ -1,8 +1,8 @@
 """KPI/DAX agent (BR5). For each KPI of the dictionary it writes a check SQL and a DAX measure. Code runs the
 SQL and compares it with the reference value, and checks that the DAX only names columns of the Power BI model.
 DAX cannot be executed here, so a right SQL value proves nothing about the DAX next to it: the measures to paste are
-always the hand-written ones, and the model's DAX goes to a separate file for review. The last check (DAX Studio and
-a hand calculation) stays with a person."""
+always the hand-written ones, and the model's DAX goes to a separate file for review. scripts/dax_tester.py runs the
+measures in Power BI Desktop; the hand calculation and the definition stay with a person."""
 from __future__ import annotations
 
 import re
@@ -110,7 +110,7 @@ class KpiDaxAgent(BaseAgent):
         folder.mkdir(parents=True, exist_ok=True)
         (OUT / "docs").mkdir(parents=True, exist_ok=True)
         ref = {s["name"]: s["reference_dax"].strip() for s in contracts()["kpis"]}
-        dax = "\n\n".join(f"// {k['name']} ({k['profile']}), hand-written, not yet run in Power BI\n// {k['definition']}\n{k['name']} =\n{ref[k['name']]}"
+        dax = "\n\n".join(f"// {k['name']} ({k['profile']}), hand-written, to check with scripts/dax_tester.py\n// {k['definition']}\n{k['name']} =\n{ref[k['name']]}"
                           for k in kpis)
         (folder / "measures_to_paste.dax").write_text(dax + "\n", encoding="utf-8")
         review = "// DAX written by the model. Do NOT paste: DAX cannot be run here, review it against measures_to_paste.dax\n\n"
