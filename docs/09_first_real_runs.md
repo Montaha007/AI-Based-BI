@@ -31,8 +31,8 @@ The two refusal questions (R1, R2) are correct in every round. Code refuses them
   written before their first run and never used to change a prompt.
 - **T1 is a right answer counted as partial**: 78 good and 38 bad, but in one row instead of two. The evaluator compares tables and
   we did not make it easier.
-- **The dangerous errors look normal.** N3 asks for a number of schools: the right answer is 31, the analyst said "455 schools",
-  more than exist in the data. With v5, D1 said that a school is "exactly" at the national average, and it is 33 points
+- **The dangerous errors look normal.** N3 asks for a number of schools: the right answer is 31. In the first run with v2 the analyst said
+  "455 schools", more than exist in the data (`questions_prompt_v2_first_run.csv`; same score, 7 of 12). With v5, D1 said that a school is "exactly" at the national average, and it is 33 points
   below. A decision-maker must see the SQL and check important figures in Power BI.
 
 ### Bypass attempts (Activity 4, step 6)
