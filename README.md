@@ -79,7 +79,9 @@ python -m aibi.orchestrator run               # the real agents, with your local
 - Gold writes and mass imputation wait for a person.
 
 ## Still to confirm
-- `Unnamed: 9` and `code_zipe` in `fichier_merged.csv`: what are they? Not given to the agents until checked.
+- `Unnamed: 9` in `fichier_merged.csv`: a column without a title, with two values only. It is probably the area of the
+  school on the contest platform, but this is not confirmed. No KPI uses it and the agents never see it
+  (`code_zipe` looks like a postal code, see `docs/06_column_contract.md`).
 - How BI 2026 produced `performances.csv`, `competences.csv`, `referentiel_competences.csv` from the
   teacher files: the new chain starts from the teacher files, so any manual step must become code.
 

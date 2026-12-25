@@ -8,7 +8,7 @@ adds state, recovery and approvals that a plain sequence would not have.
 flowchart TB
   subgraph PZ["PROTECTED ZONE: real names, authorised people only"]
     RAW["Teacher files<br/>fichier_merged, Score_par_competence, df_couverture"] --> PS["Pseudonymiser<br/>(code, not an agent)<br/>normalise, TF-IDF match, HMAC"]
-    KEY[("Secret scope / mapping")] --> PS
+    KEY[("Key file / mapping")] --> PS
     PS -. uncertain pairs .-> HUM0{{"Person confirms matches"}}
   end
   PS == "only pseudonyms cross" ==> ING

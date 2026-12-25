@@ -18,7 +18,11 @@ Real names never appear: `Etablissement` is replaced by `school_pseudo` before B
 | annee | int | (constant) | 2018 |
 | est_impute, methode_imputation, _run_id, _agent | | lineage | |
 
-`Unnamed: 9` and `code_zipe`: not given to the agents until someone checks what they hold (`confirm: true` in `config/columns.yaml`).
+Two columns of `fichier_merged.csv` are left out: the agents never see them and no KPI uses them.
+- `code_zipe`: it looks like the 4-digit postal code of the school. Left out because it helps to re-identify a school.
+- `Unnamed: 9`: a column without a title, with two values only (72,036 and 188 rows). It is probably the area of the school
+  on the contest platform, but this is not confirmed. BI 2026 dropped it too.
+
 `type_etablissement` (lycee, college, ...) is read from the name in the protected zone and passed with the pseudonym.
 
 ## silver.competence (1 row = candidate)

@@ -9,11 +9,11 @@
 | If the secret leaks | All pseudonyms can be reversed by hashing the public list | All pseudonyms are reversed directly |
 | Re-identification by authorised people | Recompute from the list, or keep a lookup | Direct lookup |
 | Unlinking two campaigns | Rotate the key | Generate a new table |
-| Our choice | **Default**: simpler, stable, one secret in a Databricks secret scope | Kept as the fallback if secret scopes are not available in Free Edition |
+| Our choice | **Used**: simpler, stable, one secret to protect | Kept as the fallback |
 
 Both are implemented in `src/aibi/pseudonymiser/pseudonymise.py` (`--method hmac|token`).
-**What this project used, to our knowledge.** `RUN_ME.md` describes a run on a PC with the key in a file of the protected zone
-(`data/protected/hmac_key.txt`, ignored by Git, never copied to Databricks). The secret scope is what the notebook
-`notebooks/01_pseudonymise_databricks.py` uses. A file is weaker than a vault: anyone who can read the folder can read the key.
+**Where the key was.** The run of 23 December 2026 used a key file in the protected zone of the PC
+(`data/protected/hmac_key.txt`, ignored by Git), not the Databricks secret. The secret scope is what the notebook
+`notebooks/01_pseudonymise_databricks.py` would use. A file is weaker than a vault: anyone who can read the folder can read the key.
 
 Neither is anonymisation: quasi-identifiers remain, hence k ≥ 5 and region-level generalisation.
