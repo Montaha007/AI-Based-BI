@@ -1,0 +1,2 @@
+Scanned for 346 name forms in /logs, /prompts, /powerbi, /docs, /agent_outputs, /data/agent_zone
+No real name found. ET1 leak test passed.

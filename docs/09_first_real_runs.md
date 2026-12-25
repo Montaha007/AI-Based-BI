@@ -73,7 +73,7 @@ a strict comparison of the models.
 |---|---|---|---|
 | Candidates | 6 902 | 6 885 | the 17 ids damaged by Excel are removed |
 | Teams | 4 305 | 4 301 | not checked one by one |
-| Schools | 207 | 177 | not checked one by one; spellings of the same school are now merged in the protected zone |
+| Schools | 207 | 177 | 309 spellings became 177 schools in the protected zone, 99 of them with 2 spellings or more. This fits the lower number, but the schools were not compared one by one with BI 2026 |
 | Connectivity rows | 195 | 181 | not checked one by one |
 
 ---

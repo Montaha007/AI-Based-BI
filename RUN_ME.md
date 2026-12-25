@@ -72,3 +72,4 @@ Outputs of each agent, readable (real run): `agent_outputs\`, made by `python sc
 ## Last proofs (only the person who holds the protected files)
 `python scripts/collect_proofs.py` runs the leak scan with the list of names, makes the corrected anomaly report and writes
 `proofs.zip`. It stops without a zip if a school name is found. Send the zip privately, never online.
+Done on 25 December 2026: no name found. The results are in `evidence/dataset_23_december/`.

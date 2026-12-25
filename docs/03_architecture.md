@@ -37,7 +37,8 @@ get one pseudonym because matching happens before hashing.
 - **On a PC.** The agents ran on 23 December 2026 with DuckDB, a local database with the same three layers.
   The files with real names never left the protected zone of that PC.
 - **Then copied to Databricks.** `scripts/copy_to_databricks.py` creates the tables with `CREATE TABLE`, which gives
-  Delta tables in Databricks: 19 coded tables in `bronze_ai`, `silver_ai` and `gold_ai` (see `RUN_ME.md`).
+  Delta tables in Databricks: 19 coded tables in `bronze_ai`, `silver_ai` and `gold_ai`, with the same number of rows
+  on both sides (`evidence/dataset_23_december/databricks_copy.txt`).
 - **What this changes.** Bronze, Silver and Gold exist in Databricks, but the agents did not write them there directly. The code has a
   Databricks backend (`AIBI_BACKEND=databricks`) and notebooks for it; the agents have not been run with it.
 

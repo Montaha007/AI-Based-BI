@@ -1,0 +1,40 @@
+bronze.competence: 6902 rows
+bronze.couverture: 196 rows
+bronze.performance: 72224 rows
+bronze.ref_competence: 9 rows
+gold.dim_candidat: 6885 rows
+gold.dim_competence: 9 rows
+gold.dim_equipe: 4301 rows
+gold.dim_etablissement: 177 rows
+gold.dim_task: 24 rows
+gold.dim_temps: 3 rows
+gold.fact_competence: 61965 rows
+gold.fact_connectivite: 181 rows
+gold.fact_participation: 6885 rows
+gold.fact_performance_equipe: 4301 rows
+gold.fact_performance_task: 44950 rows
+silver.competence: 6885 rows
+silver.couverture: 186 rows
+silver.performance: 72053 rows
+silver.ref_competence: 9 rows
+Scan: no real name found.
+bronze_ai.competence: 6902 rows in Databricks, 6902 on this PC OK
+bronze_ai.couverture: 196 rows in Databricks, 196 on this PC OK
+bronze_ai.performance: 72224 rows in Databricks, 72224 on this PC OK
+bronze_ai.ref_competence: 9 rows in Databricks, 9 on this PC OK
+gold_ai.dim_candidat: 6885 rows in Databricks, 6885 on this PC OK
+gold_ai.dim_competence: 9 rows in Databricks, 9 on this PC OK
+gold_ai.dim_equipe: 4301 rows in Databricks, 4301 on this PC OK
+gold_ai.dim_etablissement: 177 rows in Databricks, 177 on this PC OK
+gold_ai.dim_task: 24 rows in Databricks, 24 on this PC OK
+gold_ai.dim_temps: 3 rows in Databricks, 3 on this PC OK
+gold_ai.fact_competence: 61965 rows in Databricks, 61965 on this PC OK
+gold_ai.fact_connectivite: 181 rows in Databricks, 181 on this PC OK
+gold_ai.fact_participation: 6885 rows in Databricks, 6885 on this PC OK
+gold_ai.fact_performance_equipe: 4301 rows in Databricks, 4301 on this PC OK
+gold_ai.fact_performance_task: 44950 rows in Databricks, 44950 on this PC OK
+silver_ai.competence: 6885 rows in Databricks, 6885 on this PC OK
+silver_ai.couverture: 186 rows in Databricks, 186 on this PC OK
+silver_ai.performance: 72053 rows in Databricks, 72053 on this PC OK
+silver_ai.ref_competence: 9 rows in Databricks, 9 on this PC OK
+Attempt to close session raised a local exception: sys.meta_path is None, Python is likely shutting down

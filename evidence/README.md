@@ -1,4 +1,4 @@
-# Evidence (24 December 2026)
+# Evidence (23 to 25 December 2026)
 
 | File | What it shows | Data |
 |---|---|---|
@@ -10,7 +10,16 @@
 | `live_run_invented_data/` | full chain with a live model: console of the recovery demo, output of each agent, human approvals, activity log | invented data |
 | `leak_scan_invented_data.txt` | leak scan of the input files, logs, outputs, prompts and documents | invented names |
 
-Not here: a leak scan with the list of names of the project dataset, and the activity log of 23 December. They are made by the
-person who holds the protected files, with `python scripts/collect_proofs.py`.
+`dataset_23_december/` was made on 25 December by the person who holds the protected files, with
+`python scripts/collect_proofs.py`, about the run of 23 December on the project dataset:
+
+| File | What it shows |
+|---|---|
+| `leak_scan.txt` | 346 forms of the school names searched in the logs, prompts, Power BI files, documents, outputs and input files of the agents: none found (ET1) |
+| `anomaly_report_corrected.csv` | the cleaning rules counted again, with duplicates and the lines really removed (BR2): 171, 17 and 10 |
+| `school_names_merged.csv` | 309 spellings became 177 schools |
+| `unused_columns.csv` | the two columns left out |
+| `databricks_copy.txt` | the 19 tables copied to Databricks, same number of rows on both sides |
+| `activity_log.csv` | the 189 calls: agent, prompt version, model, status, fingerprint of the output (ET3). The text of the calls is left out because it holds sample rows about single schools |
 
 Results on the dataset hold school codes, never names.
