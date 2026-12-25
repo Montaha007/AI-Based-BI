@@ -21,7 +21,10 @@ def _yaml(name: str) -> dict:
 
 @lru_cache
 def settings() -> dict:
-    return _yaml("settings.yaml")
+    out = _yaml("settings.yaml")
+    if os.environ.get("AIBI_MODELS_FILE"):      # e.g. models_16gb.yaml on a PC with more memory
+        out["models"] = {**out["models"], **_yaml(os.environ["AIBI_MODELS_FILE"])}
+    return out
 
 
 @lru_cache

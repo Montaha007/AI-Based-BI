@@ -17,14 +17,18 @@ Close the browser and other big programs first: the model needs about 2.5 GB of 
 | Pseudonymise them | `python scripts/pseudonymise_sources.py --raw data/fake/raw --out data/fake/agent_zone --protected data/fake/protected` |
 | Leak test | `python scripts/leak_scan.py --names data/fake/protected/mapping.csv --scan data/fake/agent_zone` |
 | Start the agents | `python -m aibi.orchestrator run` |
-| Answer the imputation pause, then the Gold pause | `python -m aibi.orchestrator resume --run-id <id> --answer yes` |
+| Answer the imputation pause, then the Gold pause | `python -m aibi.orchestrator resume --run-id <id> --answer yes --by <first name>` |
 | See where a run is | `python -m aibi.orchestrator status --run-id <id>` |
 | Evaluation questions | `python scripts/run_eval.py` |
 | Attempts to get a real name | `python scripts/bypass_tests.py` |
+| Check the DAX in Power BI (open the `.pbix` first) | `python scripts/dax_tester.py --db data/kit/aibi.duckdb` |
 | Gold as CSV for Power BI | `python scripts/export_gold.py` |
 
 `generate_fake_data.py` also replaces the Gold tables in `data/fake/aibi.duckdb` with a ready-made set. Run it
 before the agents, not after.
+
+With 16 GB of RAM or more, use the bigger models: `ollama pull qwen2.5-coder:7b`, `ollama pull llama3.1:8b`, then in `.env`:
+`AIBI_MODELS_FILE=models_16gb.yaml`. Results: `docs/09_first_real_runs.md`.
 
 ## 2. Demo of the recovery after a failure
 
@@ -64,3 +68,8 @@ The 19 coded tables are in `workspace.bronze_ai`, `silver_ai` and `gold_ai`. To 
 `python scripts/copy_to_databricks.py --replace`. The BI 2026 tables (`bebras_dw`) are not touched.
 
 Outputs of each agent, readable (real run): `agent_outputs\`, made by `python scripts/export_agent_outputs.py --run-id 20261223-141048-1d4a08`.
+
+## Last proofs (only the person who holds the protected files)
+`python scripts/collect_proofs.py` runs the leak scan with the list of names, makes the corrected anomaly report and writes
+`proofs.zip`. It stops without a zip if a school name is found. Send the zip privately, never online.
+Done on 25 December 2026: no name found. The results are in `evidence/dataset_23_december/`.

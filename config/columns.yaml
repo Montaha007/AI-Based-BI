@@ -13,8 +13,8 @@ performance:
     score_task:      {source: "Score_task", type: double}
     etablissement:   {source: "Etablissement", type: string, sensitive: true}
     region:          {source: "Region_etablissement", type: string}
-    unnamed_9:       {source: "Unnamed: 9", type: string, confirm: true}   # unknown content: NOT given to the agents until someone checks it
-    code_zipe:       {source: "code_zipe", type: string, confirm: true}     # not needed by any KPI, a postal code helps re-identify
+    unnamed_9:       {source: "Unnamed: 9", type: string, confirm: true}   # no title, two values, probably the school's area (not confirmed): NOT given to the agents
+    code_zipe:       {source: "code_zipe", type: string, confirm: true}     # looks like the school's 4-digit postal code: not needed by any KPI, and it helps re-identify
     pays:            {source: "Pays", type: string}
   # the 9 CT columns are also present in this file (5 023 missing); BI 2026 took CT scores from the competence file
 

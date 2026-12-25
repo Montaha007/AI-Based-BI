@@ -8,7 +8,7 @@ adds state, recovery and approvals that a plain sequence would not have.
 flowchart TB
   subgraph PZ["PROTECTED ZONE: real names, authorised people only"]
     RAW["Teacher files<br/>fichier_merged, Score_par_competence, df_couverture"] --> PS["Pseudonymiser<br/>(code, not an agent)<br/>normalise, TF-IDF match, HMAC"]
-    KEY[("Secret scope / mapping")] --> PS
+    KEY[("Key file / mapping")] --> PS
     PS -. uncertain pairs .-> HUM0{{"Person confirms matches"}}
   end
   PS == "only pseudonyms cross" ==> ING
@@ -32,6 +32,15 @@ Names are normalised, matched (TF-IDF) and pseudonymised **inside the protected 
 cleaning by agents**. This resolves the Scenario A × B conflict: TF-IDF needs real names, so it
 runs there, as code, and the agents only ever see `ECOLE_XXXXXXXX`. Two spellings of one school
 get one pseudonym because matching happens before hashing.
+
+## Where the chain ran
+- **On a PC.** The agents ran on 23 December 2026 with DuckDB, a local database with the same three layers.
+  The files with real names never left the protected zone of that PC.
+- **Then copied to Databricks.** `scripts/copy_to_databricks.py` creates the tables with `CREATE TABLE`, which gives
+  Delta tables in Databricks: 19 coded tables in `bronze_ai`, `silver_ai` and `gold_ai`, with the same number of rows
+  on both sides (`evidence/dataset_23_december/databricks_copy.txt`).
+- **What this changes.** Bronze, Silver and Gold exist in Databricks, but the agents did not write them there directly. The code has a
+  Databricks backend (`AIBI_BACKEND=databricks`) and notebooks for it; the agents have not been run with it.
 
 ## If the volume is multiplied by 100
 - Replace pandas loaders with Spark (`read_files`, Delta) and run the cleaning SQL on the warehouse.

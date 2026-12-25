@@ -1,0 +1,22 @@
+table,rule,action,rows
+performance,lines in Bronze,,72224
+performance,candidate id damaged by Excel,drop,168
+performance,team id damaged by Excel (row kept),flag,127
+performance,task score out of range,drop,3
+performance,missing team total,flag,22
+performance,row without task,flag,38
+performance,exact duplicate lines,drop,0
+performance,lines in Silver,,72053
+performance,lines removed (Bronze minus Silver),,171
+competence,lines in Bronze,,6902
+competence,id damaged by Excel,drop,17
+competence,exact duplicate lines,drop,0
+competence,lines in Silver,,6885
+competence,lines removed (Bronze minus Silver),,17
+couverture,lines in Bronze,,196
+couverture,missing coverage,keep_null_for_imputation,9
+couverture,missing qualification,keep_null_for_imputation,9
+couverture,missing connexion,flag,140
+couverture,exact duplicate lines,drop,9
+couverture,lines in Silver,,186
+couverture,lines removed (Bronze minus Silver),,10

@@ -1,54 +1,54 @@
-// Nb Candidats (national), hand-written, not yet run in Power BI
+// Nb Candidats (national), hand-written, checked in Power BI on 24 December 2026
 // Number of distinct candidates.
 Nb Candidats =
 DISTINCTCOUNT ( Fact_Performance[id_candidat] )
 
-// Nb Equipes (national), hand-written, not yet run in Power BI
+// Nb Equipes (national), hand-written, checked in Power BI on 24 December 2026
 // Number of distinct teams.
 Nb Equipes =
 DISTINCTCOUNT ( Fact_Performance[id_equipe] )
 
-// Score Moyen Equipe (national, director), hand-written, not yet run in Power BI
+// Score Moyen Equipe (national, director), hand-written, checked in Power BI on 24 December 2026
 // THE average score. Average of the team totals, one value per team (missing totals ignored).
 Score Moyen Equipe =
 AVERAGEX ( VALUES ( Fact_Performance[id_equipe] ), CALCULATE ( MAX ( Fact_Performance[Score_Total_equipe] ) ) )
 
-// Nb Etab a Accompagner (national), hand-written, not yet run in Power BI
+// Nb Etab a Accompagner (national), hand-written, checked in Power BI on 24 December 2026
 // Number of schools whose average team total is below 85% of the average team total over all teams.
 Nb Etab a Accompagner =
 VAR nat = CALCULATE ( [Score Moyen Equipe], ALL ( Dim_Etablissement ) )
 RETURN COUNTROWS ( FILTER ( VALUES ( Dim_Etablissement[Cle_etab] ), NOT ISBLANK ( [Score Moyen Equipe] ) && [Score Moyen Equipe] < 0.85 * nat ) )
 
-// Score Moyen Competence (expert), hand-written, not yet run in Power BI
+// Score Moyen Competence (expert), hand-written, checked in Power BI on 24 December 2026
 // Average competency score over all candidates and competencies.
 Score Moyen Competence =
 AVERAGE ( Fact_Competence[Score_competence] )
 
-// Taux Reussite Task (expert), hand-written, not yet run in Power BI
+// Taux Reussite Task (expert), hand-written, checked in Power BI on 24 December 2026
 // Sum of the task scores divided by the sum of the maximum points of the tasks attempted (between 0 and 1).
 Taux Reussite Task =
 VAR t = ADDCOLUMNS ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task], Dim_Task[Points_max] ), "@s", CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
 VAR done = FILTER ( t, NOT ISBLANK ( [@s] ) )
 RETURN DIVIDE ( SUMX ( done, [@s] ), SUMX ( done, Dim_Task[Points_max] ) )
 
-// Taux Score Zero (expert), hand-written, not yet run in Power BI
+// Taux Score Zero (expert), hand-written, checked in Power BI on 24 December 2026
 // Share of task scores equal to 0 (between 0 and 1).
 Taux Score Zero =
 VAR t = ADDCOLUMNS ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task] ), "@s", CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
 VAR done = FILTER ( t, NOT ISBLANK ( [@s] ) )
 RETURN DIVIDE ( COUNTROWS ( FILTER ( done, [@s] = 0 ) ), COUNTROWS ( done ) )
 
-// Nb Etablissements (transformation), hand-written, not yet run in Power BI
+// Nb Etablissements (transformation), hand-written, checked in Power BI on 24 December 2026
 // Number of distinct schools in the connectivity survey.
 Nb Etablissements =
 DISTINCTCOUNT ( Fact_Connectivite[Cle_etab] )
 
-// Lignes Bonne Connectivite (transformation), hand-written, not yet run in Power BI
+// Lignes Bonne Connectivite (transformation), hand-written, checked in Power BI on 24 December 2026
 // Share of the rows of the connectivity fact whose etat_connectivite is 'bonne' (between 0 and 1).
 Lignes Bonne Connectivite =
 DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Etat_connectivite] = "Bonne" ), COUNTROWS ( Fact_Connectivite ) )
 
-// Part Imputee (transformation), hand-written, not yet run in Power BI
+// Part Imputee (transformation), hand-written, checked in Power BI on 24 December 2026
 // Share of the rows of the connectivity fact where est_impute is TRUE (between 0 and 1).
 Part Imputee =
 DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Est_impute] = TRUE () ), COUNTROWS ( Fact_Connectivite ) )

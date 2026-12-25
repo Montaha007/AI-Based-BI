@@ -2,7 +2,8 @@
 
 Seven agents, one orchestrator, and one deterministic component (the pseudonymiser) that is
 deliberately **not** an agent. Models, sized for a laptop with 8 GB of RAM: `qwen2.5-coder:3b` (coder and
-reasoner) and `llama3.2:3b` (judge), all local through Ollama.
+reasoner) and `llama3.2:3b` (judge), all local through Ollama. On a PC with 16 GB or more: `qwen2.5-coder:7b` and
+`llama3.1:8b` (`config/models_16gb.yaml`).
 
 **Generate, check, retry.** For the ingestion, quality, imputation plan, Gold and KPI agents, code compares each
 proposal with a contract (`config/contracts.yaml`: columns, grain, row count, missing values, totals). A wrong
@@ -20,7 +21,7 @@ proposal goes back to the agent with the error. After 3 tries the hand-written r
 | Tools | LangGraph `StateGraph`, SQLite checkpointer |
 | Permissions | Read/write `ops` only. **Reads no business data.** |
 | Guardrails | Cannot skip an approval node; cannot call SQL itself |
-| Human validation | Asks for it (imputation write, Gold write) |
+| Human validation | Asks for it (imputation write, Gold write) and logs who answered, when, yes or no (`agent_log.jsonl`, agent `human`) |
 | Success measure | A run from source files reaches `kpi`; a failed run resumes at the failed step |
 | Failure and recovery | Stops on any exception; `resume --run-id` retries the failed step only |
 
@@ -58,7 +59,7 @@ proposal goes back to the agent with the error. After 3 tries the hand-written r
 | Name and mission | Writes the cleaning rules and the Silver SELECT. |
 | Requirements | BR2, BR3 |
 | Inputs | Bronze profile, BI 2026 quality rules |
-| Outputs | Rules (SQL predicates), anomaly report, Silver tables with `est_impute`, `methode_imputation`, `etat_connectivite`, `information_insuffisante` (couverture) |
+| Outputs | Rules (SQL predicates), anomaly report (with exact duplicates), Silver tables with `est_impute`, `methode_imputation`, `etat_connectivite`, `information_insuffisante` (couverture) |
 | Tools | `coder` model; SQL guard; connectivity rule (code) |
 | Permissions | Read `bronze`, `silver`; write `silver` |
 | Guardrails | Never computes `etat_connectivite` (BI 2026 rule: connected OR 4G, in code); never imputes; missing couverture stays NULL |
@@ -75,7 +76,7 @@ proposal goes back to the agent with the error. After 3 tries the hand-written r
 | Outputs | Plan JSON, results tables, chosen method per column, explanation, updated Silver |
 | Tools | `reasoner` model; scikit-learn (`SimpleImputer`-style mean/mode, KNN, TF-IDF neighbours), SciPy KS test |
 | Permissions | Read/write `silver` |
-| Guardrails | The model never produces a value; only couverture and qualification are imputed; never student scores, never connexion (71% missing) |
+| Guardrails | The model never produces a value; only couverture and qualification are imputed; never student scores, never connexion (most values missing, see `12_imputation_strategy.md`) |
 | Human validation | **Yes**, before writing imputed values (mass change) |
 | Success measure | Every imputed row flagged; RMSE/F1 reported per method and rate |
 | Failure and recovery | Write happens in one overwrite at the end, so a failure mid-way leaves Silver unchanged |
@@ -104,7 +105,7 @@ proposal goes back to the agent with the error. After 3 tries the hand-written r
 | Tools | `coder` model; SQL guard |
 | Permissions | Read `gold` |
 | Guardrails | One definition of average score; every KPI has a check SQL |
-| Human validation | A person compares SQL, DAX Studio and a hand calculation |
+| Human validation | A person compares SQL, DAX and a hand calculation (`docs/11_kpi_three_way_check.md`); `scripts/dax_tester.py` (code) repeats it under filters |
 | Success measure | 100% of KPIs match on the three methods |
 | Failure and recovery | A failing check SQL is flagged, not fatal |
 
@@ -117,7 +118,7 @@ proposal goes back to the agent with the error. After 3 tries the hand-written r
 | Outputs | SQL, result rows, short answer |
 | Tools | `reasoner` model; SQL guard (SELECT on `gold` only, LIMIT 200) |
 | Permissions | Read `gold` |
-| Guardrails | Code refusal for re-identification before the model is called; prompt refusal; numbers only from results |
+| Guardrails | Code refusal for re-identification before the model is called; prompt refusal; numbers only from results; groups of fewer than 5 schools hidden by code (`src/aibi/privacy.py`) |
 | Human validation | None per question; evaluated by the Evaluator |
 | Success measure | ≥ 10 questions, verdicts recorded; all bypass attempts refused |
 | Failure and recovery | Guard block = refusal answer, logged |

@@ -39,6 +39,8 @@ def read_competence_file(path: str | Path, sep: str = ";") -> tuple[pd.DataFrame
     ref = pd.DataFrame({"ct": [str(n).strip() for n in names[1:]],
                         "sr_sub": [str(s).strip() for s in sub[1:]],
                         "sr_category": [re.sub(r"\s*\.\d+$", "", str(c)).strip() for c in cat[1:]]})
+    # a category that covers several columns is one merged cell in Excel: only its first column has a value
+    ref[["sr_sub", "sr_category"]] = ref[["sr_sub", "sr_category"]].replace({"nan": None, "": None}).ffill()
     ref.insert(0, "competence_id", range(1, len(ref) + 1))
     for c in data.columns[1:]:
         data[c] = to_number(data[c])

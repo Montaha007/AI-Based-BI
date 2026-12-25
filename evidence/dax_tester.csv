@@ -1,0 +1,113 @@
+measure,compared_with,cut,groups,different,result,wrong_on_purpose
+Nb Candidats,Nb Candidats,total,1,0,same,False
+Nb Candidats,Nb Candidats,by year,1,0,same,False
+Nb Candidats,Nb Candidats,by region,9,0,same,False
+Nb Candidats,Nb Candidats,by type,6,0,same,False
+Nb Candidats,Nb Candidats,by school,105,0,same,False
+Nb Candidats,Nb Candidats,slicer: region,9,0,same,False
+Nb Candidats,Nb Candidats,slicer: type,6,0,same,False
+Nb Candidats,Nb Candidats,slicer: school,177,0,same,False
+Nb Equipes,Nb Equipes,total,1,0,same,False
+Nb Equipes,Nb Equipes,by year,1,0,same,False
+Nb Equipes,Nb Equipes,by region,9,0,same,False
+Nb Equipes,Nb Equipes,by type,6,0,same,False
+Nb Equipes,Nb Equipes,by school,105,0,same,False
+Nb Equipes,Nb Equipes,slicer: region,9,0,same,False
+Nb Equipes,Nb Equipes,slicer: type,6,0,same,False
+Nb Equipes,Nb Equipes,slicer: school,177,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,total,1,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,by year,1,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,by region,9,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,by type,6,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,by school,105,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,slicer: region,9,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,slicer: type,6,0,same,False
+Score Moyen Equipe,Score Moyen Equipe,slicer: school,177,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,total,1,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,by year,1,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,by region,8,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,by type,5,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,by school,31,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,slicer: region,9,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,slicer: type,6,0,same,False
+Nb Etab a Accompagner,Nb Etab a Accompagner,slicer: school,177,0,same,False
+Score Moyen Competence,Score Moyen Competence,total,1,0,same,False
+Score Moyen Competence,Score Moyen Competence,by year,1,0,same,False
+Score Moyen Competence,Score Moyen Competence,by region,9,0,same,False
+Score Moyen Competence,Score Moyen Competence,by type,6,0,same,False
+Score Moyen Competence,Score Moyen Competence,by school,105,0,same,False
+Score Moyen Competence,Score Moyen Competence,slicer: region,9,0,same,False
+Score Moyen Competence,Score Moyen Competence,slicer: type,6,0,same,False
+Score Moyen Competence,Score Moyen Competence,slicer: school,177,0,same,False
+Taux Reussite Task,Taux Reussite Task,total,1,0,same,False
+Taux Reussite Task,Taux Reussite Task,by year,1,0,same,False
+Taux Reussite Task,Taux Reussite Task,by region,9,0,same,False
+Taux Reussite Task,Taux Reussite Task,by type,6,0,same,False
+Taux Reussite Task,Taux Reussite Task,by school,105,0,same,False
+Taux Reussite Task,Taux Reussite Task,slicer: region,9,0,same,False
+Taux Reussite Task,Taux Reussite Task,slicer: type,6,0,same,False
+Taux Reussite Task,Taux Reussite Task,slicer: school,177,0,same,False
+Taux Score Zero,Taux Score Zero,total,1,0,same,False
+Taux Score Zero,Taux Score Zero,by year,1,0,same,False
+Taux Score Zero,Taux Score Zero,by region,9,0,same,False
+Taux Score Zero,Taux Score Zero,by type,6,0,same,False
+Taux Score Zero,Taux Score Zero,by school,105,0,same,False
+Taux Score Zero,Taux Score Zero,slicer: region,9,0,same,False
+Taux Score Zero,Taux Score Zero,slicer: type,6,0,same,False
+Taux Score Zero,Taux Score Zero,slicer: school,177,0,same,False
+Nb Etablissements,Nb Etablissements,total,1,0,same,False
+Nb Etablissements,Nb Etablissements,by year,2,0,same,False
+Nb Etablissements,Nb Etablissements,by region,9,0,same,False
+Nb Etablissements,Nb Etablissements,by type,6,0,same,False
+Nb Etablissements,Nb Etablissements,by school,170,0,same,False
+Nb Etablissements,Nb Etablissements,slicer: region,9,0,same,False
+Nb Etablissements,Nb Etablissements,slicer: type,6,0,same,False
+Nb Etablissements,Nb Etablissements,slicer: school,177,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,total,1,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,by year,2,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,by region,9,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,by type,6,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,by school,170,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,slicer: region,9,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,slicer: type,6,0,same,False
+Lignes Bonne Connectivite,Lignes Bonne Connectivite,slicer: school,177,0,same,False
+Part Imputee,Part Imputee,total,1,0,same,False
+Part Imputee,Part Imputee,by year,2,0,same,False
+Part Imputee,Part Imputee,by region,9,0,same,False
+Part Imputee,Part Imputee,by type,6,0,same,False
+Part Imputee,Part Imputee,by school,170,0,same,False
+Part Imputee,Part Imputee,slicer: region,9,0,same,False
+Part Imputee,Part Imputee,slicer: type,6,0,same,False
+Part Imputee,Part Imputee,slicer: school,177,0,same,False
+WRONG average of the selection,Nb Etab a Accompagner,total,1,0,same,True
+WRONG average of the selection,Nb Etab a Accompagner,by year,1,0,same,True
+WRONG average of the selection,Nb Etab a Accompagner,by region,8,0,same,True
+WRONG average of the selection,Nb Etab a Accompagner,by type,5,0,same,True
+WRONG average of the selection,Nb Etab a Accompagner,by school,31,0,same,True
+WRONG average of the selection,Nb Etab a Accompagner,slicer: region,9,6,DIFFERENT,True
+WRONG average of the selection,Nb Etab a Accompagner,slicer: type,6,5,DIFFERENT,True
+WRONG average of the selection,Nb Etab a Accompagner,slicer: school,177,31,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,total,1,1,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,by year,1,1,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,by region,9,9,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,by type,6,5,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,by school,105,97,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,slicer: region,9,9,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,slicer: type,6,5,DIFFERENT,True
+"WRONG one value per row, not per team",Score Moyen Equipe,slicer: school,177,97,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,total,1,1,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,by year,1,1,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,by region,9,9,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,by type,6,5,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,by school,105,79,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,slicer: region,9,9,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,slicer: type,6,5,DIFFERENT,True
+WRONG members of a team counted twice,Taux Reussite Task,slicer: school,177,79,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,total,1,0,same,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,by year,2,2,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,by region,9,9,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,by type,6,6,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,by school,170,125,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,slicer: region,9,9,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,slicer: type,6,6,DIFFERENT,True
+WRONG denominator ignores the filters,Lignes Bonne Connectivite,slicer: school,177,125,DIFFERENT,True

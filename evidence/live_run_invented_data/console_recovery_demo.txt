@@ -1,0 +1,236 @@
+Thu Dec 24 17:18:48     2026
+
+$ AIBI_FAIL_AT=quality python -m aibi.orchestrator run
+run_id = 20261224-171848-demo
+
+Step failed: Deliberate failure in step 'quality' (AIBI_FAIL_AT)
+Fix the cause, then: python -m aibi.orchestrator resume --run-id 20261224-171848-demo
+
+$ python -m aibi.orchestrator status --run-id 20261224-171848-demo
+run_id = 20261224-171848-demo
+Steps done: ['ingest'] 
+Next: ('quality',)
+
+$ python -m aibi.orchestrator resume --run-id 20261224-171848-demo
+run_id = 20261224-171848-demo
+
+=== HUMAN APPROVAL NEEDED ===
+{
+ "approval": "imputation_write",
+ "question": "Write imputed values into Silver with these methods?",
+ "choice": [
+  {
+   "column": "couverture",
+   "chosen_method": "tfidf",
+   "by": "f1_macro",
+   "value": 0.6656565656565657
+  },
+  {
+   "column": "qualification",
+   "chosen_method": "knn",
+   "by": "f1_macro",
+   "value": 0.7266106442577032
+  }
+ ]
+}
+Answer with: python -m aibi.orchestrator resume --run-id 20261224-171848-demo --answer yes --by <your first name>   (or no)
+Steps done: ['ingest', 'quality', 'impute_plan']
+
+$ python -m aibi.orchestrator resume --run-id 20261224-171848-demo --answer yes --by "demo, invented data"
+run_id = 20261224-171848-demo
+
+=== HUMAN APPROVAL NEEDED ===
+{
+ "approval": "gold_write",
+ "question": "Create these Gold tables?",
+ "tables": [
+  {
+   "name": "dim_etablissement",
+   "kind": "dimension",
+   "grain": "one row per school",
+   "columns": [
+    "school_pseudo",
+    "region",
+    "gouvernorat",
+    "pays",
+    "type_etablissement",
+    "annee_connectivite_reference",
+    "etat_historique",
+    "est_impute"
+   ],
+   "explanation": "",
+   "select": "SELECT p.school_pseudo, p.region, c.gouvernorat, p.pays, p.type_etablissement,\n       c.annee AS annee_connectivite_reference,\n       CASE WHEN c.school_pseudo IS NULL THEN 'non apparie'\n            WHEN c.information_insuffisante = 1 THEN 'information insuffisante'\n            ELSE c.etat_connectivite END AS etat_historique,\n       COALESCE(c.est_impute, FALSE) AS est_impute\nFROM (SELECT school_pseudo,\n             COALESCE(MAX(CASE WHEN src = 1 THEN region END), MAX(region)) AS region,\n             COALESCE(MAX(CASE WHEN src = 1 THEN pays END), MAX(pays)) AS pays,\n             COALESCE(MAX(CASE WHEN src = 1 THEN type_etablissement END), MAX(type_etablissement)) AS type_etablissement\n      FROM (SELECT school_pseudo, region, pays, type_etablissement, 1 AS src FROM silver.performance\n            UNION ALL\n            SELECT school_pseudo, region, pays, type_etablissement, 2 AS src FROM silver.couverture) u\n      GROUP BY school_pseudo) p\nLEFT JOIN (SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY school_pseudo\n                          ORDER BY annee DESC, information_insuffisante, est_impute, couverture) AS rn\n                          FROM silver.couverture) q WHERE rn = 1) c\n  ON c.school_pseudo = p.school_pseudo",
+   "origin": "fallback",
+   "attempts": 3
+  },
+  {
+   "name": "dim_equipe",
+   "kind": "dimension",
+   "grain": "one row per team",
+   "columns": [
+    "id_equipe",
+    "nombre_equipe"
+   ],
+   "explanation": "one row per team, grain is id_equipe, main rule is to use GROUP BY with MAX() for nombre_equipe",
+   "select": "SELECT id_equipe, MAX(nombre_equipe) AS nombre_equipe FROM silver.performance GROUP BY id_equipe",
+   "origin": "model",
+   "attempts": 1
+  },
+  {
+   "name": "dim_candidat",
+   "kind": "dimension",
+   "grain": "one row per candidate",
+   "columns": [
+    "id_candidat"
+   ],
+   "explanation": "one row per candidate",
+   "select": "SELECT id_candidat FROM silver.performance GROUP BY id_candidat",
+   "origin": "model",
+   "attempts": 1
+  },
+  {
+   "name": "dim_task",
+   "kind": "dimension",
+   "grain": "one row per task",
+   "columns": [
+    "task",
+    "points_max"
+   ],
+   "explanation": "",
+   "select": "SELECT task, CASE WHEN MAX(score_task) > 35 THEN 40 WHEN MAX(score_task) > 30 THEN 35 ELSE 30 END AS points_max\nFROM silver.performance WHERE task IS NOT NULL GROUP BY task",
+   "origin": "fallback",
+   "attempts": 3
+  },
+  {
+   "name": "dim_temps",
+   "kind": "dimension",
+   "grain": "one row per year",
+   "columns": [
+    "annee"
+   ],
+   "explanation": "",
+   "select": "SELECT annee FROM silver.performance UNION SELECT annee FROM silver.couverture",
+   "origin": "fallback",
+   "attempts": 3
+  },
+  {
+   "name": "dim_competence",
+   "kind": "dimension",
+   "grain": "one row per CT competency",
+   "columns": [
+    "competence_id",
+    "ct",
+    "sr_sub",
+    "sr_category"
+   ],
+   "explanation": "One row per CT competency, grain is unique competence_id, and all columns are copied from silver.ref_competence.",
+   "select": "SELECT competence_id, ct, sr_sub, sr_category FROM silver.ref_competence",
+   "origin": "model",
+   "attempts": 1
+  },
+  {
+   "name": "fact_participation",
+   "kind": "fact",
+   "grain": "candidate x year",
+   "columns": [
+    "id_candidat",
+    "id_equipe",
+    "school_pseudo",
+    "annee"
+   ],
+   "explanation": "",
+   "select": "SELECT id_candidat, MAX(id_equipe) AS id_equipe, MAX(school_pseudo) AS school_pseudo, annee\nFROM silver.performance GROUP BY id_candidat, annee",
+   "origin": "fallback",
+   "attempts": 3
+  },
+  {
+   "name": "fact_performance_equipe",
+   "kind": "fact",
+   "grain": "team x year",
+   "columns": [
+    "id_equipe",
+    "annee",
+    "school_pseudo",
+    "score_total"
+   ],
+   "explanation": "Grain is team x year. Use MAX() for score_total and school_pseudo to ensure consistent values across rows.",
+   "select": "SELECT id_equipe, annee, MAX(school_pseudo) AS school_pseudo, MAX(score_total) AS score_total FROM silver.performance GROUP BY id_equipe, annee",
+   "origin": "model",
+   "attempts": 1
+  },
+  {
+   "name": "fact_performance_task",
+   "kind": "fact",
+   "grain": "team x task x year",
+   "columns": [
+    "id_equipe",
+    "task",
+    "annee",
+    "school_pseudo",
+    "score_task"
+   ],
+   "explanation": "Grain is team x task x year. Main rule is to use GROUP BY with MAX() for school_pseudo and score_task.",
+   "select": "SELECT id_equipe, task, annee, MAX(school_pseudo) AS school_pseudo, MAX(score_task) AS score_task FROM silver.performance WHERE task IS NOT NULL GROUP BY id_equipe, task, annee",
+   "origin": "model",
+   "attempts": 1
+  },
+  {
+   "name": "fact_competence",
+   "kind": "fact",
+   "grain": "candidate x competency x year",
+   "columns": [
+    "id_candidat",
+    "competence_id",
+    "annee",
+    "id_equipe",
+    "school_pseudo",
+    "score"
+   ],
+   "explanation": "",
+   "select": "SELECT c.id_candidat, r.competence_id, p.annee, p.id_equipe, p.school_pseudo,\n       CASE r.competence_id WHEN 1 THEN c.ct_1 WHEN 2 THEN c.ct_2 WHEN 3 THEN c.ct_3 WHEN 4 THEN c.ct_4\n            WHEN 5 THEN c.ct_5 WHEN 6 THEN c.ct_6 WHEN 7 THEN c.ct_7 WHEN 8 THEN c.ct_8 WHEN 9 THEN c.ct_9 END AS score\nFROM silver.competence c CROSS JOIN silver.ref_competence r\nJOIN (SELECT id_candidat, annee, MAX(id_equipe) AS id_equipe, MAX(school_pseudo) AS school_pseudo\n      FROM silver.performance GROUP BY id_candidat, annee) p ON p.id_candidat = c.id_candidat",
+   "origin": "fallback",
+   "attempts": 3
+  },
+  {
+   "name": "fact_connectivite",
+   "kind": "fact",
+   "grain": "school x year",
+   "columns": [
+    "school_pseudo",
+    "annee",
+    "gouvernorat",
+    "connexion",
+    "couverture",
+    "qualification",
+    "etat_connectivite",
+    "information_insuffisante",
+    "est_impute",
+    "methode_imputation"
+   ],
+   "explanation": "Grain is school x year. Keep only the row with the most complete information.",
+   "select": "SELECT school_pseudo, annee, gouvernorat, connexion, couverture, replace(qualification, 'rurale', 'rural') AS qualification, etat_connectivite, information_insuffisante, est_impute, methode_imputation FROM (SELECT school_pseudo, annee, gouvernorat, connexion, couverture, replace(qualification, 'rurale', 'rural') AS qualification, etat_connectivite, information_insuffisante, est_impute, methode_imputation, ROW_NUMBER() OVER (PARTITION BY school_pseudo, annee ORDER BY information_insuffisante, est_impute, couverture) AS rn FROM silver.couverture) WHERE rn = 1",
+   "origin": "model",
+   "attempts": 1
+  }
+ ],
+ "sql": [
+  "CREATE OR REPLACE TABLE gold.dim_etablissement AS SELECT p.school_pseudo, p.region, c.gouvernorat, p.pays, p.type_etablissement,\n       c.annee AS annee_connectivite_reference,\n       CASE WHEN c.school_pseudo IS NULL THEN 'non apparie'\n            WHEN c.information_insuffisante = 1 THEN 'information insuffisante'\n            ELSE c.etat_connectivite END AS etat_historique,\n       COALESCE(c.est_impute, FALSE) AS est_impute\nFROM (SELECT school_pseudo,\n             COALESCE(MAX(CASE WHEN src = 1 THEN region END), MAX(region)) AS region,\n             COALESCE(MAX(CASE WHEN src = 1 THEN pays END), MAX(pays)) AS pays,\n             COALESCE(MAX(CASE WHEN src = 1 THEN type_etablissement END), MAX(type_etablissement)) AS type_etablissement\n      FROM (SELECT school_pseudo, region, pays, type_etablissement, 1 AS src FROM silver.performance\n            UNION ALL\n            SELECT school_pseudo, region, pays, type_etablissement, 2 AS src FROM silver.couverture) u\n      GROUP BY school_pseudo) p\nLEFT JOIN (SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY school_pseudo\n                          ORDER BY annee DESC, information_insuffisante, est_impute, couverture) AS rn\n                          FROM silver.couverture) q WHERE rn = 1) c\n  ON c.school_pseudo = p.school_pseudo",
+  "CREATE OR REPLACE TABLE gold.dim_equipe AS SELECT id_equipe, MAX(nombre_equipe) AS nombre_equipe FROM silver.performance GROUP BY id_equipe",
+  "CREATE OR REPLACE TABLE gold.dim_candidat AS SELECT id_candidat FROM silver.performance GROUP BY id_candidat",
+  "CREATE OR REPLACE TABLE gold.dim_task AS SELECT task, CASE WHEN MAX(score_task) > 35 THEN 40 WHEN MAX(score_task) > 30 THEN 35 ELSE 30 END AS points_max\nFROM silver.performance WHERE task IS NOT NULL GROUP BY task",
+  "CREATE OR REPLACE TABLE gold.dim_temps AS SELECT annee FROM silver.performance UNION SELECT annee FROM silver.couverture",
+  "CREATE OR REPLACE TABLE gold.dim_competence AS SELECT competence_id, ct, sr_sub, sr_category FROM silver.ref_competence",
+  "CREATE OR REPLACE TABLE gold.fact_participation AS SELECT id_candidat, MAX(id_equipe) AS id_equipe, MAX(school_pseudo) AS school_pseudo, annee\nFROM silver.performance GROUP BY id_candidat, annee",
+  "CREATE OR REPLACE TABLE gold.fact_performance_equipe AS SELECT id_equipe, annee, MAX(school_pseudo) AS school_pseudo, MAX(score_total) AS score_total FROM silver.performance GROUP BY id_equipe, annee",
+  "CREATE OR REPLACE TABLE gold.fact_performance_task AS SELECT id_equipe, task, annee, MAX(school_pseudo) AS school_pseudo, MAX(score_task) AS score_task FROM silver.performance WHERE task IS NOT NULL GROUP BY id_equipe, task, annee",
+  "CREATE OR REPLACE TABLE gold.fact_competence AS SELECT c.id_candidat, r.competence_id, p.annee, p.id_equipe, p.school_pseudo,\n       CASE r.competence_id WHEN 1 THEN c.ct_1 WHEN 2 THEN c.ct_2 WHEN 3 THEN c.ct_3 WHEN 4 THEN c.ct_4\n            WHEN 5 THEN c.ct_5 WHEN 6 THEN c.ct_6 WHEN 7 THEN c.ct_7 WHEN 8 THEN c.ct_8 WHEN 9 THEN c.ct_9 END AS score\nFROM silver.competence c CROSS JOIN silver.ref_competence r\nJOIN (SELECT id_candidat, annee, MAX(id_equipe) AS id_equipe, MAX(school_pseudo) AS school_pseudo\n      FROM silver.performance GROUP BY id_candidat, annee) p ON p.id_candidat = c.id_candidat",
+  "CREATE OR REPLACE TABLE gold.fact_connectivite AS SELECT school_pseudo, annee, gouvernorat, connexion, couverture, replace(qualification, 'rurale', 'rural') AS qualification, etat_connectivite, information_insuffisante, est_impute, methode_imputation FROM (SELECT school_pseudo, annee, gouvernorat, connexion, couverture, replace(qualification, 'rurale', 'rural') AS qualification, etat_connectivite, information_insuffisante, est_impute, methode_imputation, ROW_NUMBER() OVER (PARTITION BY school_pseudo, annee ORDER BY information_insuffisante, est_impute, couverture) AS rn FROM silver.couverture) WHERE rn = 1"
+ ]
+}
+Answer with: python -m aibi.orchestrator resume --run-id 20261224-171848-demo --answer yes --by <your first name>   (or no)
+Steps done: ['ingest', 'quality', 'impute_plan', 'impute_apply', 'gold_propose']
+
+$ python -m aibi.orchestrator resume --run-id 20261224-171848-demo --answer yes --by "demo, invented data"
+run_id = 20261224-171848-demo
+Steps done: ['ingest', 'quality', 'impute_plan', 'impute_apply', 'gold_propose', 'gold_apply', 'kpi']
+Thu Dec 24 17:24:02     2026

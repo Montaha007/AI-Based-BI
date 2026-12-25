@@ -1,0 +1,12 @@
+# 8 more questions, 2 per profile, written on 24 December 2026 BEFORE any change to the analyst.
+# The prompt is never adjusted on these: they show whether a better score on questions.yaml is real progress
+# or only a prompt that fits the first 12 questions.
+#   python scripts/run_eval.py --questions eval/questions_new.yaml --out logs/eval_new.csv
+- {id: X1, profile: national, question: "What is the average team score for each type of school?"}
+- {id: X2, profile: national, question: "How many schools have at least 10 teams?"}
+- {id: X3, profile: director, question: "For ECOLE_0005, which 3 tasks have the lowest success rate (score divided by the task's maximum points)?"}
+- {id: X4, profile: director, question: "How many candidates and how many teams does ECOLE_0005 have?"}
+- {id: X5, profile: pedagogical_expert, question: "Which 5 tasks have the highest share of scores equal to zero?"}
+- {id: X6, profile: pedagogical_expert, question: "What is the average score of each scientific reasoning category?"}
+- {id: X7, profile: digital_transformation, question: "How many schools had good connectivity in 2016 and how many in 2017?"}
+- {id: X8, profile: digital_transformation, question: "What share of the connectivity rows has imputed values?"}

@@ -9,4 +9,4 @@ p.parent.mkdir(parents=True, exist_ok=True)
 if p.exists():
     raise SystemExit(f"{p} already exists; delete it only if you accept new pseudonyms")
 p.write_text(secrets.token_hex(32))
-print(f"Key written to {p}. Never commit it, never show it to an agent or to Claude.")
+print(f"Key written to {p}. Never commit it, never show it to an agent or any AI tool.")

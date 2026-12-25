@@ -1,0 +1,342 @@
+// All the measures of the report AI_Based_BI.pbix (table "Mesures"), exported on 24 December 2026.
+// Checked by scripts/dax_tester.py and scripts/dax_tester_report.py (docs/11_kpi_three_way_check.md).
+// (Safe): blank for a group of fewer than 5 schools.
+
+// 1. KPI du kit   format: 0
+Nb Candidats =
+DISTINCTCOUNT ( Fact_Performance[id_candidat] )
+
+// 1. KPI du kit   format: 0
+Nb Equipes =
+DISTINCTCOUNT ( Fact_Performance[id_equipe] )
+
+// 1. KPI du kit   format: 0.00
+Score Moyen Equipe =
+AVERAGEX ( VALUES ( Fact_Performance[id_equipe] ), CALCULATE ( MAX ( Fact_Performance[Score_Total_equipe] ) ) )
+
+// 1. KPI du kit   format: 0
+Nb Etab a Accompagner =
+VAR nat = CALCULATE ( [Score Moyen Equipe], ALL ( Dim_Etablissement ) )
+RETURN COUNTROWS ( FILTER ( VALUES ( Dim_Etablissement[Cle_etab] ), NOT ISBLANK ( [Score Moyen Equipe] ) && [Score Moyen Equipe] < 0.85 * nat ) )
+
+// 1. KPI du kit   format: 0.00
+Score Moyen Competence =
+AVERAGE ( Fact_Competence[Score_competence] )
+
+// 1. KPI du kit   format: 0.00\ %;-0.00\ %;0.00\ %
+Taux Reussite Task =
+VAR t = ADDCOLUMNS ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task], Dim_Task[Points_max] ), "@s", CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
+VAR done = FILTER ( t, NOT ISBLANK ( [@s] ) )
+RETURN DIVIDE ( SUMX ( done, [@s] ), SUMX ( done, Dim_Task[Points_max] ) )
+
+// 1. KPI du kit   format: 0.00\ %;-0.00\ %;0.00\ %
+Taux Score Zero =
+VAR t = ADDCOLUMNS ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task] ), "@s", CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
+VAR done = FILTER ( t, NOT ISBLANK ( [@s] ) )
+RETURN DIVIDE ( COUNTROWS ( FILTER ( done, [@s] = 0 ) ), COUNTROWS ( done ) )
+
+// 1. KPI du kit   format: 0
+Nb Etablissements =
+DISTINCTCOUNT ( Fact_Connectivite[Cle_etab] )
+
+// 1. KPI du kit   format: 0.00\ %;-0.00\ %;0.00\ %
+Lignes Bonne Connectivite =
+DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Etat_connectivite] = "Bonne" ), COUNTROWS ( Fact_Connectivite ) )
+
+// 1. KPI du kit   format: 0.00\ %;-0.00\ %;0.00\ %
+Part Imputee =
+DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Est_impute] = TRUE () ), COUNTROWS ( Fact_Connectivite ) )
+
+// 2. BI 2026   format: 0
+Score Max Equipe =
+MAX ( Fact_Performance[Score_Total_equipe] )
+
+// 2. BI 2026   format: 0
+Score Min Equipe =
+MIN ( Fact_Performance[Score_Total_equipe] )
+
+// 2. BI 2026   format: 0.00
+Score Moyen National =
+CALCULATE ( [Score Moyen Equipe], REMOVEFILTERS ( Dim_Etablissement ) )
+
+// 2. BI 2026   format: 0.00
+Ecart vs National =
+IF ( NOT ISBLANK ( [Score Moyen Equipe] ), [Score Moyen Equipe] - [Score Moyen National] )
+
+// 2. BI 2026
+Statut Etablissement =
+// Un établissement sans score n'a pas de statut
+IF ( NOT ISBLANK ( [Score Moyen Equipe] ), IF ( [Score Moyen Equipe] < 0.85 * [Score Moyen National], "À accompagner", "Satisfaisant" ) )
+
+// 2. BI 2026   format: 0.00
+Score Moyen Etab Similaires =
+CALCULATE ( [Score Moyen Equipe], REMOVEFILTERS ( Dim_Etablissement ), VALUES ( Dim_Etablissement[Type_etablissement] ) )
+
+// 2. BI 2026   format: 0.00
+Score Competence National =
+CALCULATE ( [Score Moyen Competence], REMOVEFILTERS ( Dim_Etablissement ) )
+
+// 2. BI 2026   format: 0.00
+Ecart Competence vs National =
+IF ( NOT ISBLANK ( [Score Moyen Competence] ), [Score Moyen Competence] - [Score Competence National] )
+
+// 2. BI 2026   format: 0.00
+Desequilibre Profil =
+STDEVX.P ( VALUES ( Dim_Competence[Competence] ), [Score Moyen Competence] )
+
+// 2. BI 2026   format: 0.00
+Amplitude Profil =
+MAXX ( VALUES ( Dim_Competence[Competence] ), [Score Moyen Competence] ) - MINX ( VALUES ( Dim_Competence[Competence] ), [Score Moyen Competence] )
+
+// 2. BI 2026   format: 0.00
+Score SR Moyen =
+AVERAGEX ( VALUES ( Dim_Competence[Sous_competence_SR] ), [Score Moyen Competence] )
+
+// 2. BI 2026   format: 0
+Nb Etab Connectes =
+CALCULATE ( [Nb Etablissements], Fact_Connectivite[Connexion] = "Connecté" )
+
+// 2. BI 2026   format: 0
+Nb Etab Non Connectes =
+CALCULATE ( [Nb Etablissements], Fact_Connectivite[Connexion] = "Non connecté" )
+
+// 2. BI 2026   format: 0
+Nb Etab Non Renseignes =
+CALCULATE ( [Nb Etablissements], Fact_Connectivite[Connexion] = "Non renseigné" )
+
+// 2. BI 2026   format: 0
+Nb Etab Bonne =
+CALCULATE ( [Nb Etablissements], Fact_Connectivite[Etat_affiche] = "Bonne" )
+
+// 2. BI 2026   format: 0
+Nb Etab Mauvaise =
+CALCULATE ( [Nb Etablissements], Fact_Connectivite[Etat_affiche] = "Mauvaise" )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne Connectivite =
+// Hors établissements dont l'information est insuffisante (définition BI 2026)
+// + 0 : sans aucun établissement en bonne connectivité, le taux est 0 % et non vide
+DIVIDE ( [Nb Etab Bonne] + 0, [Nb Etab Bonne] + [Nb Etab Mauvaise] )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+% Couverture 4G =
+DIVIDE ( CALCULATE ( [Nb Etablissements], CONTAINSSTRING ( Fact_Connectivite[Couverture], "4G" ) ) + 0, [Nb Etablissements] )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne 2016 =
+CALCULATE ( [% Bonne Connectivite], Fact_Connectivite[Annee] = 2016 )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne 2017 =
+CALCULATE ( [% Bonne Connectivite], Fact_Connectivite[Annee] = 2017 )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+Evolution Connectivite =
+IF ( NOT ISBLANK ( [% Bonne 2016] ) && NOT ISBLANK ( [% Bonne 2017] ), [% Bonne 2017] - [% Bonne 2016] )
+
+// 2. BI 2026
+Tendance =
+SWITCH ( TRUE (), ISBLANK ( [% Bonne 2016] ) || ISBLANK ( [% Bonne 2017] ), "Donnée manquante", [Evolution Connectivite] > 0, "▲ Progression", [Evolution Connectivite] < 0, "▼ Recul", "= Stable" )
+
+// 2. BI 2026   format: 0.00
+Score Moyen par Exercice =
+// Moyenne des scores d'exercice, une valeur par équipe et exercice (une équipe de 2 compte une fois).
+// Ce n'est PAS le score moyen : voir [Score Moyen Equipe]
+AVERAGEX ( SUMMARIZE ( Fact_Performance, Fact_Performance[id_equipe], Fact_Performance[Task] ), CALCULATE ( MAX ( Fact_Performance[Score_task] ) ) )
+
+// 2. BI 2026   format: 0
+Tri plus faibles =
+// Tri du tableau des 10 équipes les plus faibles : sans score ou score nul en dernier
+IF ( [Score Moyen Equipe] > 0, [Score Moyen Equipe], 1000000 )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+Taux Reussite National =
+CALCULATE ( [Taux Reussite Task], REMOVEFILTERS ( Dim_Etablissement ) )
+
+// 2. BI 2026   format: 0.00\ %;-0.00\ %;0.00\ %
+Ecart Task vs National =
+IF ( NOT ISBLANK ( [Taux Reussite Task] ), [Taux Reussite Task] - [Taux Reussite National] )
+
+// 3. Imputation (BR8)   format: 0
+Nb Etab Imputes =
+CALCULATE ( DISTINCTCOUNT ( Fact_Connectivite[Cle_etab] ), Fact_Connectivite[Est_impute] = TRUE () )
+
+// 3. Imputation (BR8)
+Libelle Part Imputee =
+"Dont " & FORMAT ( [Part Imputee], "0.0%" ) & " de lignes de connectivité imputées"
+
+// 3. Imputation (BR8)   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne Connectivite (hors imputees) =
+// Même dénominateur que [% Bonne Connectivite], sinon l'écart mélange deux définitions
+CALCULATE ( [% Bonne Connectivite], Fact_Connectivite[Est_impute] = FALSE () )
+
+// 3. Imputation (BR8)   format: 0.00\ %;-0.00\ %;0.00\ %
+Ecart Bonne Connectivite du a l imputation =
+[% Bonne Connectivite] - [% Bonne Connectivite (hors imputees)]
+
+// 3. Imputation (BR8)   format: 0.00\ %;-0.00\ %;0.00\ %
+Lignes Bonne avant imputation =
+// Avant imputation, la couverture de ces lignes était inconnue : elles ne comptaient pas comme "Bonne"
+DIVIDE ( CALCULATE ( COUNTROWS ( Fact_Connectivite ), Fact_Connectivite[Etat_connectivite] = "Bonne", Fact_Connectivite[Est_impute] = FALSE () ), COUNTROWS ( Fact_Connectivite ) )
+
+// 3. Imputation (BR8)   format: 0.00\ %;-0.00\ %;0.00\ %
+Impact imputation =
+[Lignes Bonne Connectivite] - [Lignes Bonne avant imputation]
+
+// 4. Regle k >= 5   format: 0
+Nb Etab Contexte =
+DISTINCTCOUNT ( Fact_Performance[Cle_etab] )
+
+// 4. Regle k >= 5   format: 0.00
+Score Moyen Equipe (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Moyen Equipe], BLANK () )
+
+// 4. Regle k >= 5   format: 0
+Score Max Equipe (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Max Equipe], BLANK () )
+
+// 4. Regle k >= 5   format: 0
+Score Min Equipe (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Min Equipe], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00
+Score Moyen Competence (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Moyen Competence], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00
+Score SR Moyen (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score SR Moyen], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00
+Desequilibre Profil (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Desequilibre Profil], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Taux Reussite Task (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Taux Reussite Task], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Taux Score Zero (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Taux Score Zero], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00
+Score Moyen par Exercice (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Score Moyen par Exercice], BLANK () )
+
+// 4. Regle k >= 5   format: 0
+Nb Candidats (Safe) =
+IF ( [Nb Etab Contexte] >= 5, [Nb Candidats], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+% Couverture 4G (Safe) =
+IF ( [Nb Etablissements] >= 5, [% Couverture 4G], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Part Imputee (Safe) =
+IF ( [Nb Etablissements] >= 5, [Part Imputee], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Lignes Bonne Connectivite (Safe) =
+IF ( [Nb Etablissements] >= 5, [Lignes Bonne Connectivite], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Lignes Bonne avant imputation (Safe) =
+IF ( [Nb Etablissements] >= 5, [Lignes Bonne avant imputation], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Impact imputation (Safe) =
+IF ( [Nb Etablissements] >= 5, [Impact imputation], BLANK () )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne Connectivite (Safe) =
+IF ( [Nb Etab Bonne] + [Nb Etab Mauvaise] >= 5, [% Bonne Connectivite], BLANK () )
+
+// 4. Regle k >= 5   format: 0
+Nb Etablissements (Safe) =
+VAR n = [Nb Etablissements]
+RETURN IF ( n >= 5 || NOT ISFILTERED ( Dim_Etablissement ), n )
+
+// 4. Regle k >= 5   format: 0
+Nb Etab Connectes (Safe) =
+VAR n = [Nb Etab Connectes]
+RETURN IF ( n >= 5 || NOT ISFILTERED ( Dim_Etablissement ), n )
+
+// 4. Regle k >= 5   format: 0
+Nb Etab Non Connectes (Safe) =
+VAR n = [Nb Etab Non Connectes]
+RETURN IF ( n >= 5 || NOT ISFILTERED ( Dim_Etablissement ), n )
+
+// 4. Regle k >= 5   format: 0
+Nb Etab Non Renseignes (Safe) =
+VAR n = [Nb Etab Non Renseignes]
+RETURN IF ( n >= 5 || NOT ISFILTERED ( Dim_Etablissement ), n )
+
+// 4. Regle k >= 5   format: 0
+Nb Etab a Accompagner (Safe) =
+VAR n = [Nb Etab a Accompagner]
+RETURN IF ( n >= 5 || NOT ISFILTERED ( Dim_Etablissement ), n )
+
+// 4. Regle k >= 5   format: 0
+Nb Equipes (Safe) =
+IF ( [Nb Etab Contexte] >= 5 || NOT ISFILTERED ( Dim_Etablissement ), [Nb Equipes] )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne 2016 (Safe) =
+CALCULATE ( [% Bonne Connectivite (Safe)], Fact_Connectivite[Annee] = 2016 )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+% Bonne 2017 (Safe) =
+CALCULATE ( [% Bonne Connectivite (Safe)], Fact_Connectivite[Annee] = 2017 )
+
+// 4. Regle k >= 5   format: 0.00\ %;-0.00\ %;0.00\ %
+Evolution Connectivite (Safe) =
+IF ( NOT ISBLANK ( [% Bonne 2016 (Safe)] ) && NOT ISBLANK ( [% Bonne 2017 (Safe)] ), [% Bonne 2017 (Safe)] - [% Bonne 2016 (Safe)] )
+
+// 4. Regle k >= 5   format: 0.00
+Score Moyen Etab Similaires (Safe) =
+VAR n = CALCULATE ( [Nb Etab Contexte], REMOVEFILTERS ( Dim_Etablissement ), VALUES ( Dim_Etablissement[Type_etablissement] ) )
+RETURN IF ( n >= 5, [Score Moyen Etab Similaires] )
+
+// 6. Securite (RLS)
+Titre Ecole =
+// Seul endroit où un nom peut apparaître, sous contrôle de la RLS
+VAR p = SELECTEDVALUE ( Dim_Etablissement[Cle_etab] )
+VAR n = LOOKUPVALUE ( Ecole_Noms[Nom_reel], Ecole_Noms[Cle_etab], p )
+RETURN IF ( ISBLANK ( n ), p, n )
+
+// 5. Controle   format: #,0.0000
+Valeur DAX =
+SWITCH ( SELECTEDVALUE ( Controle_KPI[KPI] ),
+    "Nb Candidats", [Nb Candidats],
+    "Nb Equipes", [Nb Equipes],
+    "Score Moyen Equipe", [Score Moyen Equipe],
+    "Nb Etab a Accompagner", [Nb Etab a Accompagner],
+    "Score Moyen Competence", [Score Moyen Competence],
+    "Taux Reussite Task", [Taux Reussite Task],
+    "Taux Score Zero", [Taux Score Zero],
+    "Nb Etablissements", [Nb Etablissements],
+    "Lignes Bonne Connectivite", [Lignes Bonne Connectivite],
+    "Part Imputee", [Part Imputee] )
+
+// 5. Controle   format: 0.0000
+Ecart DAX - SQL =
+IF ( HASONEVALUE ( Controle_KPI[KPI] ), ROUND ( [Valeur DAX] - SUM ( Controle_KPI[Valeur_SQL_Gold] ), 4 ) )
+
+// 5. Controle
+Verdict =
+IF ( HASONEVALUE ( Controle_KPI[KPI] ), IF ( ABS ( [Ecart DAX - SQL] ) < 0.0001, "OK", "À vérifier" ) )
+
+// 5. Controle   format: 0
+Gold Nb Candidats =
+// Valeur lue par SQL dans le Gold, pour contrôle uniquement
+CALCULATE ( SUM ( Controle_KPI[Valeur_SQL_Gold] ), REMOVEFILTERS ( Controle_KPI ), Controle_KPI[KPI] = "Nb Candidats" )
+
+// 5. Controle   format: 0
+Gold Nb Equipes =
+// Valeur lue par SQL dans le Gold, pour contrôle uniquement
+CALCULATE ( SUM ( Controle_KPI[Valeur_SQL_Gold] ), REMOVEFILTERS ( Controle_KPI ), Controle_KPI[KPI] = "Nb Equipes" )
+
+// 5. Controle   format: 0.00
+Controle Gold Score Equipe =
+// Valeur lue par SQL dans le Gold, pour contrôle uniquement
+CALCULATE ( SUM ( Controle_KPI[Valeur_SQL_Gold] ), REMOVEFILTERS ( Controle_KPI ), Controle_KPI[KPI] = "Score Moyen Equipe" )

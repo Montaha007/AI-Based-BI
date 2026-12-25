@@ -85,7 +85,7 @@ def test_full_run_with_failure_and_approvals(mem_db, tmp_path, monkeypatch):
     assert graph.get_state(cfg).values["done"] == ["ingest", "quality", "impute_plan"]
 
     # 3) approve imputation -> pauses for the Gold approval
-    out = graph.invoke(Command(resume="yes"), cfg)
+    out = graph.invoke(Command(resume={"answer": "yes", "by": "Tester"}), cfg)
     assert out["__interrupt__"][0].value["approval"] == "gold_write"
 
     # 4) approve Gold -> runs to the end
@@ -95,6 +95,12 @@ def test_full_run_with_failure_and_approvals(mem_db, tmp_path, monkeypatch):
     ing = st["notes"]["ingest"]
     assert all(ing[src]["match"] for src in ("performance", "competence", "couverture"))
     assert ing["competence"]["ids_in_scientific_notation"]["id_candidat"] > 0   # Excel-corrupted ids detected
+    # ET3 / ET5: who approved, when, and the answer are in the activity log
+    from aibi.logging_utils import LOG_DIR
+    log = [json.loads(x) for x in (LOG_DIR / "agent_log.jsonl").read_text(encoding="utf-8").splitlines()]
+    human = [r for r in log if r["run_id"] == run_id and r["agent"] == "human"]
+    assert [(r["step"], r["status"]) for r in human] == [("approve_imputation", "approved"), ("approve_gold", "approved")]
+    assert "Tester" in human[0]["output_summary"] and "name not given" in human[1]["output_summary"]
     imp = st["notes"]["impute_apply"]
     assert imp["rows_imputed"] > 0 and 0 < imp["imputed_share"] < 1
 

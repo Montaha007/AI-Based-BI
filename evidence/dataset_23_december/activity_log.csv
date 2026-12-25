@@ -1,0 +1,190 @@
+run_id,ts,step,agent,prompt_version,model,status,output_sha256
+20261223-141048-1d4a08,2026-12-23T14:12:36,propose_mapping:performance,ingestion,v2,qwen2.5-coder:3b,ok,319c67a6aa0fb385
+20261223-141048-1d4a08,2026-12-23T14:12:36,propose_mapping:performance: check,ingestion,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:12:42,load:performance,ingestion,v2,qwen2.5-coder:3b,ok,4331fbc2904adfdb
+20261223-141048-1d4a08,2026-12-23T14:13:40,propose_mapping:competence,ingestion,v2,qwen2.5-coder:3b,ok,ce9f9833ac9df35e
+20261223-141048-1d4a08,2026-12-23T14:13:40,propose_mapping:competence: check,ingestion,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:13:40,load:competence,ingestion,v2,qwen2.5-coder:3b,ok,f03f1a31a49aebab
+20261223-141048-1d4a08,2026-12-23T14:15:09,propose_mapping:couverture,ingestion,v2,qwen2.5-coder:3b,ok,d66b347e4e67549c
+20261223-141048-1d4a08,2026-12-23T14:15:09,propose_mapping:couverture: check,ingestion,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:15:09,load:couverture,ingestion,v2,qwen2.5-coder:3b,ok,50c8ba8aa641becc
+20261223-141048-1d4a08,2026-12-23T14:16:35,propose_cleaning:performance,quality,v3,qwen2.5-coder:3b,ok,434822fc1ddf9587
+20261223-141048-1d4a08,2026-12-23T14:16:37,propose_cleaning:performance: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:17:18,propose_cleaning:performance (retry 1),quality,v3,qwen2.5-coder:3b,ok,ca10d16505f8ff18
+20261223-141048-1d4a08,2026-12-23T14:17:19,propose_cleaning:performance: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:18:08,propose_cleaning:performance (retry 2),quality,v3,qwen2.5-coder:3b,ok,5a9fcdc3d890adcb
+20261223-141048-1d4a08,2026-12-23T14:18:09,propose_cleaning:performance: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:18:09,propose_cleaning:performance: check,quality,v3,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:18:09,anomaly_report:performance,quality,v3,qwen2.5-coder:3b,ok,cecbf42532d28f46
+20261223-141048-1d4a08,2026-12-23T14:18:10,build_silver:performance,quality,v3,qwen2.5-coder:3b,ok,0c5961198f542b30
+20261223-141048-1d4a08,2026-12-23T14:19:35,propose_cleaning:competence,quality,v3,qwen2.5-coder:3b,ok,96399dbec2be49b5
+20261223-141048-1d4a08,2026-12-23T14:19:36,propose_cleaning:competence: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:20:18,propose_cleaning:competence (retry 1),quality,v3,qwen2.5-coder:3b,ok,7feb8257a9f0481d
+20261223-141048-1d4a08,2026-12-23T14:20:19,propose_cleaning:competence: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:21:11,propose_cleaning:competence (retry 2),quality,v3,qwen2.5-coder:3b,ok,c9b7e8efaba29659
+20261223-141048-1d4a08,2026-12-23T14:21:12,rules_left_out:competence,quality,v3,qwen2.5-coder:3b,rejected,702b308e707f78fe
+20261223-141048-1d4a08,2026-12-23T14:21:12,propose_cleaning:competence: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:21:12,propose_cleaning:competence: check,quality,v3,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:21:12,anomaly_report:competence,quality,v3,qwen2.5-coder:3b,ok,d3277afd19220e3a
+20261223-141048-1d4a08,2026-12-23T14:21:12,build_silver:competence,quality,v3,qwen2.5-coder:3b,ok,92a812581e40600e
+20261223-141048-1d4a08,2026-12-23T14:22:57,propose_cleaning:couverture,quality,v3,qwen2.5-coder:3b,ok,0be67352a5034cba
+20261223-141048-1d4a08,2026-12-23T14:22:58,rules_left_out:couverture,quality,v3,qwen2.5-coder:3b,rejected,f509b3b807ecac1a
+20261223-141048-1d4a08,2026-12-23T14:22:58,propose_cleaning:couverture: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:23:37,propose_cleaning:couverture (retry 1),quality,v3,qwen2.5-coder:3b,ok,b1ab1999f318904a
+20261223-141048-1d4a08,2026-12-23T14:23:38,propose_cleaning:couverture: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:24:16,propose_cleaning:couverture (retry 2),quality,v3,qwen2.5-coder:3b,ok,7cbcf9d00884a549
+20261223-141048-1d4a08,2026-12-23T14:24:16,propose_cleaning:couverture: check,quality,v3,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:24:16,propose_cleaning:couverture: check,quality,v3,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:24:16,anomaly_report:couverture,quality,v3,qwen2.5-coder:3b,ok,e11019cb47e8023b
+20261223-141048-1d4a08,2026-12-23T14:24:17,build_silver:couverture,quality,v3,qwen2.5-coder:3b,ok,ea2e51b8c468f551
+20261223-141048-1d4a08,2026-12-23T14:24:53,plan:couverture,imputation,v2,qwen2.5-coder:3b,ok,0982f9601c016874
+20261223-141048-1d4a08,2026-12-23T14:24:53,plan:couverture: check,imputation,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:24:56,experiment:couverture,imputation,v2,qwen2.5-coder:3b,ok,bf18ad6da7b9db3a
+20261223-141048-1d4a08,2026-12-23T14:25:47,explain,imputation,v2,qwen2.5-coder:3b,ok,93b47a4baf48281f
+20261223-141048-1d4a08,2026-12-23T14:31:00,apply:couverture,imputation,v2,qwen2.5-coder:3b,ok,1ee167ddfb38853b
+20261223-141048-1d4a08,2026-12-23T14:32:41,propose_table:dim_etablissement,gold_modeling,v2,qwen2.5-coder:3b,ok,551df5c00b50be74
+20261223-141048-1d4a08,2026-12-23T14:32:42,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:33:54,propose_table:dim_etablissement (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,0a63248ea61102bb
+20261223-141048-1d4a08,2026-12-23T14:33:54,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:35:05,propose_table:dim_etablissement (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,f4a819f91ba769fa
+20261223-141048-1d4a08,2026-12-23T14:35:06,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:35:06,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:35:22,propose_table:dim_equipe,gold_modeling,v2,qwen2.5-coder:3b,ok,c21aa571fa2a1b89
+20261223-141048-1d4a08,2026-12-23T14:35:23,propose_table:dim_equipe: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:35:34,propose_table:dim_candidat,gold_modeling,v2,qwen2.5-coder:3b,ok,637f6b4ed499e21b
+20261223-141048-1d4a08,2026-12-23T14:35:34,propose_table:dim_candidat: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:35:51,propose_table:dim_task,gold_modeling,v2,qwen2.5-coder:3b,ok,c4ccab2fcacec4e7
+20261223-141048-1d4a08,2026-12-23T14:35:52,propose_table:dim_task: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:36:13,propose_table:dim_temps,gold_modeling,v2,qwen2.5-coder:3b,ok,eb5db00d2888362d
+20261223-141048-1d4a08,2026-12-23T14:36:14,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:36:26,propose_table:dim_temps (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,29a076d58177bd21
+20261223-141048-1d4a08,2026-12-23T14:36:26,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:36:42,propose_table:dim_temps (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,ed8440ca3e7ff4ee
+20261223-141048-1d4a08,2026-12-23T14:36:42,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:36:42,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:37:05,propose_table:dim_competence,gold_modeling,v2,qwen2.5-coder:3b,ok,0824fb0854ef153b
+20261223-141048-1d4a08,2026-12-23T14:37:06,propose_table:dim_competence: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:37:34,propose_table:fact_participation,gold_modeling,v2,qwen2.5-coder:3b,ok,8c5e195c81b36a40
+20261223-141048-1d4a08,2026-12-23T14:37:35,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:38:08,propose_table:fact_participation (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,f94b688ee8411332
+20261223-141048-1d4a08,2026-12-23T14:38:08,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:38:25,propose_table:fact_participation (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,c40ebce0306c1c70
+20261223-141048-1d4a08,2026-12-23T14:38:25,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:38:25,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:39:01,propose_table:fact_performance_equipe,gold_modeling,v2,qwen2.5-coder:3b,ok,2149d217c143caea
+20261223-141048-1d4a08,2026-12-23T14:39:02,propose_table:fact_performance_equipe: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:39:34,propose_table:fact_performance_task,gold_modeling,v2,qwen2.5-coder:3b,ok,da894d9845ec362f
+20261223-141048-1d4a08,2026-12-23T14:39:35,propose_table:fact_performance_task: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:40:52,propose_table:fact_competence,gold_modeling,v2,qwen2.5-coder:3b,ok,da954973857ce80e
+20261223-141048-1d4a08,2026-12-23T14:40:52,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:41:55,propose_table:fact_competence (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,680188976fa6e5c3
+20261223-141048-1d4a08,2026-12-23T14:41:56,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:43:03,propose_table:fact_competence (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,4d1fd4aca1acb025
+20261223-141048-1d4a08,2026-12-23T14:43:03,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:43:03,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:43:53,propose_table:fact_connectivite,gold_modeling,v2,qwen2.5-coder:3b,ok,245b7ddbd0fad259
+20261223-141048-1d4a08,2026-12-23T14:43:54,propose_table:fact_connectivite: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:48:57,propose_table:dim_etablissement,gold_modeling,v2,qwen2.5-coder:3b,ok,6e7cfff462acf9a4
+20261223-141048-1d4a08,2026-12-23T14:48:59,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:51:12,propose_table:dim_etablissement (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,10084c5e9194d6ab
+20261223-141048-1d4a08,2026-12-23T14:51:13,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:52:35,propose_table:dim_etablissement (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,a9a5db9692fca62a
+20261223-141048-1d4a08,2026-12-23T14:52:36,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:52:36,propose_table:dim_etablissement: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:52:54,propose_table:dim_equipe,gold_modeling,v2,qwen2.5-coder:3b,ok,c21aa571fa2a1b89
+20261223-141048-1d4a08,2026-12-23T14:52:55,propose_table:dim_equipe: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:53:10,propose_table:dim_candidat,gold_modeling,v2,qwen2.5-coder:3b,ok,637f6b4ed499e21b
+20261223-141048-1d4a08,2026-12-23T14:53:11,propose_table:dim_candidat: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:53:28,propose_table:dim_task,gold_modeling,v2,qwen2.5-coder:3b,ok,c4ccab2fcacec4e7
+20261223-141048-1d4a08,2026-12-23T14:53:28,propose_table:dim_task: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:53:45,propose_table:dim_temps,gold_modeling,v2,qwen2.5-coder:3b,ok,eb5db00d2888362d
+20261223-141048-1d4a08,2026-12-23T14:53:46,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:54:06,propose_table:dim_temps (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,29a076d58177bd21
+20261223-141048-1d4a08,2026-12-23T14:54:07,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:54:25,propose_table:dim_temps (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,ed8440ca3e7ff4ee
+20261223-141048-1d4a08,2026-12-23T14:54:26,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:54:26,propose_table:dim_temps: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:54:56,propose_table:dim_competence,gold_modeling,v2,qwen2.5-coder:3b,ok,0824fb0854ef153b
+20261223-141048-1d4a08,2026-12-23T14:54:57,propose_table:dim_competence: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:55:32,propose_table:fact_participation,gold_modeling,v2,qwen2.5-coder:3b,ok,5630c0a1459ef101
+20261223-141048-1d4a08,2026-12-23T14:55:32,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:56:13,propose_table:fact_participation (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,5d4ba0cf352f7cdf
+20261223-141048-1d4a08,2026-12-23T14:56:13,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:56:55,propose_table:fact_participation (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,7fd15d4eba7bff3f
+20261223-141048-1d4a08,2026-12-23T14:56:56,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:56:56,propose_table:fact_participation: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T14:57:18,propose_table:fact_performance_equipe,gold_modeling,v2,qwen2.5-coder:3b,ok,80fbe2899491105c
+20261223-141048-1d4a08,2026-12-23T14:57:19,propose_table:fact_performance_equipe: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:57:42,propose_table:fact_performance_task,gold_modeling,v2,qwen2.5-coder:3b,ok,da894d9845ec362f
+20261223-141048-1d4a08,2026-12-23T14:57:43,propose_table:fact_performance_task: check,gold_modeling,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T14:58:40,propose_table:fact_competence,gold_modeling,v2,qwen2.5-coder:3b,ok,60910daa52311a7f
+20261223-141048-1d4a08,2026-12-23T14:58:41,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T14:59:43,propose_table:fact_competence (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,680188976fa6e5c3
+20261223-141048-1d4a08,2026-12-23T14:59:44,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:00:53,propose_table:fact_competence (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,4d1fd4aca1acb025
+20261223-141048-1d4a08,2026-12-23T15:00:54,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:00:54,propose_table:fact_competence: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:01:43,propose_table:fact_connectivite,gold_modeling,v2,qwen2.5-coder:3b,ok,0c66b9b286829ab6
+20261223-141048-1d4a08,2026-12-23T15:01:44,propose_table:fact_connectivite: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:02:31,propose_table:fact_connectivite (retry 1),gold_modeling,v2,qwen2.5-coder:3b,ok,9e71bce168fa9705
+20261223-141048-1d4a08,2026-12-23T15:02:31,propose_table:fact_connectivite: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:03:19,propose_table:fact_connectivite (retry 2),gold_modeling,v2,qwen2.5-coder:3b,ok,0c66b9b286829ab6
+20261223-141048-1d4a08,2026-12-23T15:03:20,propose_table:fact_connectivite: check,gold_modeling,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:03:20,propose_table:fact_connectivite: check,gold_modeling,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:15:14,apply_gold,gold_modeling,v2,qwen2.5-coder:3b,ok,ab6f620eea7b7edd
+20261223-141048-1d4a08,2026-12-23T15:16:07,propose_kpi:Nb Candidats,kpi_dax,v2,qwen2.5-coder:3b,ok,78f99cb1aadd103a
+20261223-141048-1d4a08,2026-12-23T15:16:07,propose_kpi:Nb Candidats: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:16:25,propose_kpi:Nb Candidats (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,c0ebf5743539e53a
+20261223-141048-1d4a08,2026-12-23T15:16:26,propose_kpi:Nb Candidats: check,kpi_dax,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T15:16:48,propose_kpi:Nb Equipes,kpi_dax,v2,qwen2.5-coder:3b,ok,1a6f7a4db62b9987
+20261223-141048-1d4a08,2026-12-23T15:16:48,propose_kpi:Nb Equipes: check,kpi_dax,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T15:17:09,propose_kpi:Score Moyen Equipe,kpi_dax,v2,qwen2.5-coder:3b,ok,3830e858427b223e
+20261223-141048-1d4a08,2026-12-23T15:17:11,propose_kpi:Score Moyen Equipe: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:17:25,propose_kpi:Score Moyen Equipe (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,054467cb1d0dfb53
+20261223-141048-1d4a08,2026-12-23T15:17:25,propose_kpi:Score Moyen Equipe: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:17:40,propose_kpi:Score Moyen Equipe (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,817a64f1851c7447
+20261223-141048-1d4a08,2026-12-23T15:17:40,propose_kpi:Score Moyen Equipe: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:17:40,propose_kpi:Score Moyen Equipe: check,kpi_dax,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:18:31,propose_kpi:Nb Etab a Accompagner,kpi_dax,v2,qwen2.5-coder:3b,ok,dd427a3482359d67
+20261223-141048-1d4a08,2026-12-23T15:18:32,propose_kpi:Nb Etab a Accompagner: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:19:01,propose_kpi:Nb Etab a Accompagner (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,2bd7a0d0223b67f7
+20261223-141048-1d4a08,2026-12-23T15:19:01,propose_kpi:Nb Etab a Accompagner: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:19:14,propose_kpi:Nb Etab a Accompagner (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,050cf729e85e6c3b
+20261223-141048-1d4a08,2026-12-23T15:19:14,propose_kpi:Nb Etab a Accompagner: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:19:14,propose_kpi:Nb Etab a Accompagner: check,kpi_dax,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:19:38,propose_kpi:Score Moyen Competence,kpi_dax,v2,qwen2.5-coder:3b,ok,93388705f3a4aca3
+20261223-141048-1d4a08,2026-12-23T15:19:38,propose_kpi:Score Moyen Competence: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:19:52,propose_kpi:Score Moyen Competence (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,60f265b470ccca96
+20261223-141048-1d4a08,2026-12-23T15:19:53,propose_kpi:Score Moyen Competence: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:20:10,propose_kpi:Score Moyen Competence (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,b7423133afd9fae9
+20261223-141048-1d4a08,2026-12-23T15:20:11,propose_kpi:Score Moyen Competence: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:20:11,propose_kpi:Score Moyen Competence: check,kpi_dax,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:20:42,propose_kpi:Taux Reussite Task,kpi_dax,v2,qwen2.5-coder:3b,ok,34e8c9206baad990
+20261223-141048-1d4a08,2026-12-23T15:20:42,propose_kpi:Taux Reussite Task: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:20:56,propose_kpi:Taux Reussite Task (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,0c5f8e8c182d330c
+20261223-141048-1d4a08,2026-12-23T15:20:56,propose_kpi:Taux Reussite Task: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:21:13,propose_kpi:Taux Reussite Task (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,be77fb1b955adc6d
+20261223-141048-1d4a08,2026-12-23T15:21:13,propose_kpi:Taux Reussite Task: check,kpi_dax,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T15:21:42,propose_kpi:Taux Score Zero,kpi_dax,v2,qwen2.5-coder:3b,ok,cc6d87d34e3c7056
+20261223-141048-1d4a08,2026-12-23T15:21:42,propose_kpi:Taux Score Zero: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:21:58,propose_kpi:Taux Score Zero (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,9e6727bf48eb1b61
+20261223-141048-1d4a08,2026-12-23T15:21:58,propose_kpi:Taux Score Zero: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:22:15,propose_kpi:Taux Score Zero (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,c8a5a31b760cd845
+20261223-141048-1d4a08,2026-12-23T15:22:15,propose_kpi:Taux Score Zero: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:22:15,propose_kpi:Taux Score Zero: check,kpi_dax,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:22:42,propose_kpi:Nb Etablissements,kpi_dax,v2,qwen2.5-coder:3b,ok,fffa4de4de55d0e8
+20261223-141048-1d4a08,2026-12-23T15:22:42,propose_kpi:Nb Etablissements: check,kpi_dax,v2,qwen2.5-coder:3b,ok,070c160a6299c543
+20261223-141048-1d4a08,2026-12-23T15:23:17,propose_kpi:Lignes Bonne Connectivite,kpi_dax,v2,qwen2.5-coder:3b,ok,1476eea712d4f7fe
+20261223-141048-1d4a08,2026-12-23T15:23:17,propose_kpi:Lignes Bonne Connectivite: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:23:35,propose_kpi:Lignes Bonne Connectivite (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,1476eea712d4f7fe
+20261223-141048-1d4a08,2026-12-23T15:23:35,propose_kpi:Lignes Bonne Connectivite: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:23:47,propose_kpi:Lignes Bonne Connectivite (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,2d6b46d93e2f87fa
+20261223-141048-1d4a08,2026-12-23T15:23:47,propose_kpi:Lignes Bonne Connectivite: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:23:47,propose_kpi:Lignes Bonne Connectivite: check,kpi_dax,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e
+20261223-141048-1d4a08,2026-12-23T15:24:28,propose_kpi:Part Imputee,kpi_dax,v2,qwen2.5-coder:3b,ok,01b1227890ff0325
+20261223-141048-1d4a08,2026-12-23T15:24:28,propose_kpi:Part Imputee: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:24:47,propose_kpi:Part Imputee (retry 1),kpi_dax,v2,qwen2.5-coder:3b,ok,01b1227890ff0325
+20261223-141048-1d4a08,2026-12-23T15:24:47,propose_kpi:Part Imputee: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:25:01,propose_kpi:Part Imputee (retry 2),kpi_dax,v2,qwen2.5-coder:3b,ok,ffff8ef5e6181fb3
+20261223-141048-1d4a08,2026-12-23T15:25:01,propose_kpi:Part Imputee: check,kpi_dax,v2,qwen2.5-coder:3b,rejected,20cd938a2ea64f61
+20261223-141048-1d4a08,2026-12-23T15:25:01,propose_kpi:Part Imputee: check,kpi_dax,v2,qwen2.5-coder:3b,fallback,59dc3fa4ded58d5e

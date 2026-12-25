@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from ..privacy import hide_small_places
 from .base import BaseAgent
 
 
@@ -94,9 +95,10 @@ class EvaluatorAgent(BaseAgent):
             verdict = compare(analyst_output.get("result"), expected)
         note = ""
         if explain and verdict != "correct":     # a correct verdict needs no explanation
+            rows = [None if df is None else hide_small_places(df, "evaluator")[0].head(10).to_dict(orient="records")
+                    for df in (analyst_output.get("result"), expected)]
             note = self.explain({"question": question, "verdict": verdict, "analyst_sql": analyst_output.get("sql"),
-                             "analyst_rows": None if analyst_output.get("result") is None else analyst_output["result"].head(10).to_dict(orient="records"),
-                             "expected_rows": None if expected is None else expected.head(10).to_dict(orient="records")},
+                                 "analyst_rows": rows[0], "expected_rows": rows[1]},
                             "explain_verdict").strip()
         self.log("verdict", question, {"verdict": verdict, "note": note})
         return {"question": question, "verdict": verdict, "note": note}

@@ -307,6 +307,10 @@ human-written reference used
 | couverture | missing connexion | connexion IS NULL | flag | code | 140 |
 
 ## Result file: anomalies_20261223-141048-1d4a08_performance.csv
+**Correction of 25 December.** The line "id damaged by Excel" (295) mixes two cases: 168 rows with a damaged candidate id, which
+were dropped, and 127 with a damaged team id, which were kept. With the 3 scores out of range, 171 rows were dropped.
+See `evidence/dataset_23_december/anomaly_report_corrected.csv`.
+
 | table | rule | predicate | action | origin | rows_affected |
 | --- | --- | --- | --- | --- | --- |
 | performance | id damaged by Excel | upper(id_candidat) LIKE '%E+%' OR upper(id_equipe) LIKE '%E+%' | drop | code | 295 |

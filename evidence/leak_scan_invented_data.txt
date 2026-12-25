@@ -1,0 +1,5 @@
+Scanned for 174 name forms in data/fake/agent_zone
+No real name found. ET1 leak test passed.
+
+Scanned for 174 name forms in data/live_run/logs, evidence, prompts, powerbi, docs, agent_outputs
+No real name found. ET1 leak test passed.

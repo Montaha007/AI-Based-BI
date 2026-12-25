@@ -1,0 +1,56 @@
+id,profile,question,verdict,note,analyst_sql,answer
+Y1,national,How many schools have an average team score above 130?,correct,,"SELECT COUNT(*) 
+FROM (
+    SELECT AVG(score_total) AS avg_score
+    FROM gold.fact_performance_equipe
+    WHERE annee = 2018
+    GROUP BY school_pseudo
+    HAVING AVG(score_total) > 130
+) AS subquery",There are 96 schools that have an average team score above 130.
+Y2,national,How many teams took part in each type of school?,correct,,"SELECT 
+    e.type_etablissement, 
+    COUNT(DISTINCT p.id_equipe) AS nombre_equipes
+FROM 
+    gold.fact_participation p
+JOIN 
+    gold.dim_etablissement e ON p.school_pseudo = e.school_pseudo
+GROUP BY 
+    e.type_etablissement;","There were 495 teams from lycees, 1 team from an ecole, 505 teams from ecoles primaire, 1057 teams from ecoles preparatoire, 2043 teams from colleges, and 200 teams from other types of schools."
+Y3,director,"What is the best team score of ECOLE_37B8E09D, and what is the best team score of all schools?",correct,,"SELECT 
+    MAX(CASE WHEN T1.school_pseudo = 'ECOLE_37B8E09D' THEN T2.score_total END) AS best_team_score_ecole_37B8E09D,
+    MAX(T2.score_total) AS best_team_score_all_schools
+FROM 
+    gold.dim_etablissement AS T1
+JOIN 
+    gold.fact_performance_equipe AS T2 ON T1.school_pseudo = T2.school_pseudo
+WHERE 
+    T2.annee = 2018;",The best team score for ECOLE_37B8E09D in 2018 was 390. The best team score for all schools in 2018 was 452.
+Y4,pedagogical_expert,"How many teams scored zero in total, and how many teams are there with a total score?",partial,The analyst's SQL query result differs from the expected result in that the total number of teams is 17 less than expected.,"SELECT 
+  COUNT(CASE WHEN score_total = 0 THEN 1 END) AS teams_scored_zero,
+  COUNT(*) AS total_teams
+FROM 
+  gold.fact_performance_equipe
+WHERE 
+  annee = 2018;","20 teams scored zero in total, and there are 4301 teams in total."
+Y5,pedagogical_expert,"What is the average score of each task, from lowest to highest?",correct,,"SELECT task, AVG(score_task) AS average_score
+FROM gold.fact_performance_task
+WHERE annee = 2018
+GROUP BY task
+ORDER BY average_score ASC;","The average score of each task, from lowest to highest, is as follows:
+
+1. Poesie: 6.54
+2. Tas de graines: 6.83
+3. Remplacements: 11.40
+4. Totaux casses: 11.82
+5. Photos du jeu: 11.97
+6. Points de depart: 15.40
+7. Immeuble eclaire: 16.97
+8. Rectangles inverses: 17.95
+9. Potions magiques: 18.08
+10. Danse des formes: 19.27
+11. Formes combinees: 19.41
+12. Par quatre chemins: 19.42
+13. Accrobranche: 2"
+Y6,digital_transformation,How many connectivity rows of 2016 have no value for the internet connection?,correct,,"SELECT COUNT(*) 
+FROM gold.fact_connectivite 
+WHERE annee = 2016 AND connexion IS NULL;",There are 42 connectivity rows from 2016 that have no value for the internet connection.
