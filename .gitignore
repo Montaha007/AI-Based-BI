@@ -32,5 +32,4 @@ hmac_key*
 *.zip
 # files of other tools
 .github/modernize/
-.claude/
 /share/
