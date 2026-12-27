@@ -72,9 +72,26 @@ a strict comparison of the models.
 | | BI 2026 | This project | Cause |
 |---|---|---|---|
 | Candidates | 6 902 | 6 885 | the 17 ids damaged by Excel are removed |
-| Teams | 4 305 | 4 301 | not checked one by one |
-| Schools | 207 | 177 | 309 spellings became 177 schools in the protected zone, 99 of them with 2 spellings or more. This fits the lower number, but the schools were not compared one by one with BI 2026 |
-| Connectivity rows | 195 | 181 | not checked one by one |
+| Teams | 4 305 | 4 301 | 4 teams had a single candidate, whose id was damaged by Excel. They leave with that candidate (checked) |
+| Schools | 207 | 177 | BI 2026 counted some schools several times, under different spellings. See below |
+| Connectivity rows | 195 | 181 | the same school and year appeared several times under different spellings: the 195 rows are 180 different (school, year) pairs, plus 1 pair that only this project has |
+
+**207 or 177 schools.** On 27 December 2026 the 207 schools of BI 2026 were compared with the codes of this project, on the PC that
+holds the names. Only counts were kept.
+
+| Step | Schools |
+|---|---|
+| Schools in BI 2026 | 207 |
+| Same region and other spelling of a school already counted | - 26 |
+| Spelling that is not in the source files, but very close (similarity of 0.95 or more) to a school already counted | - 8 |
+| Schools of this project that BI 2026 does not have under the same name | + 4 |
+| Schools in this project | **177** |
+
+The 26 are certain as far as the matching is right: code merged the close spellings and a person answered the doubtful pairs.
+The 8 are likely, not proven. The 4 have a close name in BI 2026 (0.85 to 0.97); why they were counted differently is not known.
+
+**177 or 170 schools.** 105 schools have scores and 170 are in the connectivity survey. 98 are in both, so 105 + 170 - 98 = 177.
+The KPI `Nb Etablissements` counts the 170 surveyed schools.
 
 ---
 

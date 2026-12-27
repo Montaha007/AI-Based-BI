@@ -44,7 +44,7 @@ Remove-Item Env:AIBI_FAIL_AT; python -m aibi.orchestrator resume --run-id <id>
 1. Put the three teacher files in `data/real/`. Git ignores this folder.
 2. `python scripts/pseudonymise_sources.py --raw data/real --out data/agent_zone --protected data/protected`
 3. Open `data/protected/review_pairs.csv`, write yes or no for each pair, and run step 2 again.
-   Compare the number of schools with the 207 of BI 2026.
+   Compare the number of schools with the 207 of BI 2026 (177 here, explained in `docs/09_first_real_runs.md`).
 4. `python scripts/leak_scan.py --names data/protected/mapping.csv --scan data/agent_zone` must find nothing.
    To get suggested answers without any AI: `python scripts/suggest_review.py --file data/protected/review_pairs.csv`.
    Check them all: the script follows fixed rules and can be wrong.

@@ -1,12 +1,12 @@
-# AI-based BI: multi-agent BI chain (starter kit)
+# AI-Based BI: multi-agent BI chain
 
 **Windows commands, step by step: see `RUN_ME.md`.**
 
 Agents built with **LangGraph** and a local open-source model (**Ollama**), data in
 **Databricks Free Edition**, reports in **Power BI Desktop**. Everything is free.
-Version 2 (18 Dec 2026) is built on your real BI 2026 structure: the three teacher files in their
+It continues the BI 2026 project and keeps its structure: the three teacher files in their
 real layout (`fichier_merged.csv`, `Score_par_competenceFinal.csv` with its 3 header lines,
-`df_couverture.csv`), the BI 2026 connectivity rule, your Gold constellation and your Power BI
+`df_couverture.csv`), the BI 2026 connectivity rule, its Gold constellation and its Power BI
 measure names. It runs end to end on a **fake dataset with the same layout** (no real names) and a
 local DuckDB. 52 tests pass, including a full run with a deliberate failure, a resume, and both
 human approvals.
@@ -31,10 +31,10 @@ human approvals.
 | `notebooks/` | Pseudonymiser as a Databricks notebook (protected zone) | 4 |
 | `eval/` | 12 questions (3 per profile) + 2 refusal checks, hand-written SQL on the BI 2026 Gold shape. `questions_new.yaml`: 8 more, and `questions_check.yaml`: 6 written before their first run | 5 |
 | `evidence/` | Results kept for the report: KPI check, DAX tester, numeric imputation experiment, leak scan, runs of 24 December | 2, 3, 4, 5 |
-| `powerbi/` | New DAX measures for your "Mesures" table (imputed share, k >= 5) and the RLS guide | 3, 4 |
+| `powerbi/` | The DAX measures of the report (10 KPIs, imputed share, k >= 5) and the RLS guide | 3, 4 |
 | `tests/` | pytest suite | all |
 
-## Setup (each of you, once)
+## Setup (once per PC)
 ```bash
 # 1. Python 3.11 or 3.12, Git, VS Code. Then, in the repo:
 python -m venv .venv
@@ -58,7 +58,7 @@ python scripts/make_hmac_key.py               # local key (protected zone)
 python scripts/pseudonymise_sources.py --raw data/fake/raw --out data/fake/agent_zone \
    --protected data/fake/protected            # then open data/fake/protected/review_pairs.csv
 python scripts/smoke_test.py                  # needs Ollama running
-python -m aibi.orchestrator run               # the real agents, with your local models
+python -m aibi.orchestrator run               # the real agents, with the local models
 ```
 
 ## Switch to Databricks Free Edition

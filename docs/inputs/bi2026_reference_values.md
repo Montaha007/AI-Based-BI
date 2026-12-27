@@ -13,4 +13,4 @@ or explain each difference (imputation, alias fixes, corrupted ids).
 | Connectivity 2016 | 56 bonne, 11 mauvaise |
 | Connectivity 2017 | 80 bonne, 48 mauvaise |
 | Average team score by etat_historique | bonne 216.70 (3 145 teams), information insuffisante 200.71 (335), mauvaise 196.53 (275), non apparie 195.29 (533) |
-| Gold rows | dim_etablissement 207, dim_task 24, fact_performance_task 44 999, fact_competence 62 118, fact_connectivite 195 |
+| Gold rows | dim_etablissement 207, dim_task 24, fact_performance_task 44 999, fact_competence 62 118, fact_connectivite 195 (differences explained in `docs/09_first_real_runs.md`) |
